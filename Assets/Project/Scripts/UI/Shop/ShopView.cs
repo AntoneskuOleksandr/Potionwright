@@ -1,16 +1,41 @@
+using Microsoft.Extensions.DependencyInjection;
+using PotionWright.Items;
+using System;
+using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
-public class ShopView : MonoBehaviour
+namespace PotionWright.UI
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public class ShopView : MonoBehaviour, IShopView
     {
-        
-    }
+        [SerializeField] private ShopItemView itemPrefab;
+        [SerializeField] private Transform itemsContainer;
+        [SerializeField] private TMP_Text feedbackText;
+        [SerializeField] private ShopItemView shopItemViewPrefab;
 
-    // Update is called once per frame
-    void Update()
-    {
-        
+        public event Action<ItemDefinition> OnPurchaseRequested;
+
+        private void Awake()
+        {
+            if (itemPrefab == null)
+                throw new NullReferenceException("itemPrefab is not assigned in the inspector.");
+            if (itemsContainer == null)
+                throw new NullReferenceException("itemsContainer is not assigned in the inspector.");
+            if (feedbackText == null)
+                throw new NullReferenceException("feedbackText is not assigned in the inspector.");
+            if (shopItemViewPrefab == null)
+                throw new NullReferenceException("shopItemViewPrefab is not assigned in the inspector.");
+        }
+
+        public void ShowItems(IReadOnlyList<ShopItemViewData> items)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void ShowPurchaseResult(bool success)
+        {
+            throw new NotImplementedException();
+        }
     }
 }
