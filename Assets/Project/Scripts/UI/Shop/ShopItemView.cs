@@ -51,5 +51,10 @@ namespace PotionWright.UI
         {
             OnPurchaseRequested?.Invoke(_itemDefinition);
         }
+
+        private void OnDestroy()
+        {
+            buyButton.onClick.RemoveListener(OnBuyButtonClicked);
+        }
     }
 }
