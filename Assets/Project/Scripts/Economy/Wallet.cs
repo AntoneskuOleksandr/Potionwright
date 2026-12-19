@@ -6,6 +6,9 @@ namespace PotionWright.Economy
     {
         private int _balance;
         public int Balance => _balance;
+
+        public event Action<int> OnBalanceChanged;
+
         public Wallet(int initialBalance)
         {
             if (initialBalance < 0)
@@ -21,7 +24,13 @@ namespace PotionWright.Economy
             {
                 throw new ArgumentOutOfRangeException(nameof(amount), "Amount to add cannot be negative.");
             }
+
+            if (amount == 0)
+                return;
+
             _balance += amount;
+
+            OnBalanceChanged?.Invoke(_balance);
         }
 
         public bool TrySpend(int amount)
@@ -32,7 +41,12 @@ namespace PotionWright.Economy
             }
             if (_balance >= amount)
             {
+                if (amount == 0)
+                    return true;
+
                 _balance -= amount;
+
+                OnBalanceChanged?.Invoke(_balance);
                 return true;
             }
             else

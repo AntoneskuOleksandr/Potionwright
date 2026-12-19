@@ -1,4 +1,5 @@
 using PotionWright.Items;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -7,6 +8,8 @@ public class Inventory
     private List<InventoryEntry> entries = new List<InventoryEntry>();
 
     public IReadOnlyList<InventoryEntry> Entries => entries;
+
+    public event Action OnChanged;
 
     private IItemComparer _itemComparer;
 
@@ -19,7 +22,7 @@ public class Inventory
     {
         if (quantity <= 0)
         {
-            throw new System.ArgumentException("Quantity must be greater than zero.", nameof(quantity));
+            throw new ArgumentException("Quantity must be greater than zero.", nameof(quantity));
         }
 
         InventoryEntry existingEntry = entries.Find(entry => _itemComparer.CanStack(entry.ItemInstance, itemInstance));
@@ -32,13 +35,15 @@ public class Inventory
         {
             entries.Add(new InventoryEntry(itemInstance, quantity));
         }
+
+        OnChanged?.Invoke();
     }
 
     public bool TryRemoveItem(ItemInstance itemInstance, int quantity)
     {
         if (quantity <= 0)
         {
-            throw new System.ArgumentException("Quantity must be greater than zero.", nameof(quantity));
+            throw new ArgumentException("Quantity must be greater than zero.", nameof(quantity));
         }
 
         InventoryEntry existingEntry = entries.Find(entry => ReferenceEquals(entry.ItemInstance, itemInstance));
@@ -49,11 +54,15 @@ public class Inventory
             {
                 InventoryEntry updatedEntry = new InventoryEntry(existingEntry.ItemInstance, existingEntry.Quantity - quantity);
                 entries[entries.IndexOf(existingEntry)] = updatedEntry;
+
+                OnChanged?.Invoke();
                 return true;
             }
             else if (existingEntry.Quantity == quantity)
             {
                 entries.Remove(existingEntry);
+
+                OnChanged?.Invoke();
                 return true;
             }
         }
