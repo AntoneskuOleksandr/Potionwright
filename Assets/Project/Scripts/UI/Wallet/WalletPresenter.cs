@@ -1,8 +1,9 @@
 using PotionWright.Economy;
+using System;
 
 namespace PotionWright.UI
 {
-    public class WalletPresenter
+    public class WalletPresenter : IDisposable
     {
         private readonly Wallet _wallet;
         private readonly IWalletView _view;
@@ -19,6 +20,11 @@ namespace PotionWright.UI
         private void OnBalanceChanged(int newBalance)
         {
             _view.SetBalance(newBalance);
+        }
+
+        public void Dispose()
+        {
+            _wallet.OnBalanceChanged -= OnBalanceChanged;
         }
     }
 }
