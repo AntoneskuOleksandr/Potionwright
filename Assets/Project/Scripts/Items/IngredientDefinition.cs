@@ -5,9 +5,9 @@ using UnityEngine;
 namespace PotionWright.Items
 {
     [CreateAssetMenu(fileName = "New Ingredient Definition", menuName = "PotionWright/Items/Ingredient Definition")]
-    public class IngredientDefinition : ItemDefinition
+    public class IngredientDefinition : ItemDefinition, IDefaultAttributeSource
     {
         [SerializeField] private AttributeValue[] attributes = Array.Empty<AttributeValue>();
-        public IReadOnlyList<AttributeValue> Attributes => attributes;
+        public IReadOnlyList<AttributeValue> DefaultAttributes => attributes;
     }
 }

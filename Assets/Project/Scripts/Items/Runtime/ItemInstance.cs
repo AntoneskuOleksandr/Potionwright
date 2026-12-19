@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 
 namespace PotionWright.Items
@@ -6,10 +7,12 @@ namespace PotionWright.Items
     {
         public ItemDefinition Definition { get; }
         public IReadOnlyList<AttributeValue> Attributes { get; }
-        public ItemInstance(ItemDefinition definition, IReadOnlyList<AttributeValue> attributes)
+        public ItemInstance(ItemDefinition definition, IReadOnlyList<AttributeValue> attributes = null)
         {
             Definition = definition;
-            Attributes = new List<AttributeValue>(attributes);
+            Attributes = attributes != null
+                ? new List<AttributeValue>(attributes)
+                : Array.Empty<AttributeValue>();
         }
     }
 }
