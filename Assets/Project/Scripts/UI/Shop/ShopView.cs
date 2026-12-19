@@ -1,4 +1,3 @@
-using Microsoft.Extensions.DependencyInjection;
 using PotionWright.Items;
 using System;
 using System.Collections.Generic;
@@ -12,7 +11,6 @@ namespace PotionWright.UI
         [SerializeField] private ShopItemView itemPrefab;
         [SerializeField] private Transform itemsContainer;
         [SerializeField] private TMP_Text feedbackText;
-        [SerializeField] private ShopItemView shopItemViewPrefab;
 
         public event Action<ItemDefinition> OnPurchaseRequested;
 
@@ -24,8 +22,6 @@ namespace PotionWright.UI
                 throw new NullReferenceException("itemsContainer is not assigned in the inspector.");
             if (feedbackText == null)
                 throw new NullReferenceException("feedbackText is not assigned in the inspector.");
-            if (shopItemViewPrefab == null)
-                throw new NullReferenceException("shopItemViewPrefab is not assigned in the inspector.");
         }
 
         public void ShowItems(IReadOnlyList<ShopItemViewData> items)
