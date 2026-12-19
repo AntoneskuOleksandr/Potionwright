@@ -15,12 +15,14 @@ namespace PotionWright.Bootstrap
 
         [Header("UI References")]
         [SerializeField] private WalletView walletView;
+        [SerializeField] private ShopView shopView;
 
         private Inventory _inventory;
+        private ItemInstanceFactory _itemInstanceFactory;
         private Wallet _wallet;
         private WalletPresenter _walletPresenter;
         private ShopService _shopService;
-        private ItemInstanceFactory _itemInstanceFactory;
+        private ShopPresenter _shopPresenter;
 
         private void Awake()
         {
@@ -37,11 +39,18 @@ namespace PotionWright.Bootstrap
             _walletPresenter = new WalletPresenter(_wallet, walletView);
 
             _shopService = new ShopService(_wallet, _inventory, itemCatalog, _itemInstanceFactory);
+            _shopPresenter = new ShopPresenter(_shopService, itemCatalog, shopView);
+        }
+
+        private void Start()
+        {
+            _shopPresenter.Initialize();
         }
 
         private void OnDestroy()
         {
             _walletPresenter?.Dispose();
+            _shopPresenter?.Dispose();
         }
     }
 }

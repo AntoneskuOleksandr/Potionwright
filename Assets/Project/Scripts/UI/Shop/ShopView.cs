@@ -41,7 +41,9 @@ namespace PotionWright.UI
 
         public void ShowPurchaseResult(bool success)
         {
-            throw new NotImplementedException();
+            feedbackText.text = success
+                ? "Purchase successful!"
+                : "Not enough gold!";
         }
     }
 }

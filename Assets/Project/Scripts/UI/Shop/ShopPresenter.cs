@@ -10,20 +10,22 @@ namespace PotionWright.UI
     {
         private readonly ShopService _shopService;
         private readonly ItemCatalog _itemCatalog;
-        private readonly IShopView _view;
+        private readonly IShopView _shopView;
 
         public ShopPresenter(ShopService shopService, ItemCatalog itemCatalog, IShopView view)
         {
             _shopService = shopService;
             _itemCatalog = itemCatalog;
-            _view = view;
-
-            _view.OnPurchaseRequested += OnPurchaseRequested;
-
-            ShowItems();
+            _shopView = view;
         }
 
-        private void ShowItems()
+        public void Initialize()
+        {
+            _shopView.OnPurchaseRequested += OnPurchaseRequested;
+            RenderItems();
+        }
+
+        private void RenderItems()
         {
             var items = new List<ShopItemViewData>();
 
@@ -32,7 +34,7 @@ namespace PotionWright.UI
                 items.Add(MapToViewData(definition));
             }
 
-            _view.ShowItems(items);
+            _shopView.ShowItems(items);
         }
 
         private ShopItemViewData MapToViewData(ItemDefinition definition)
@@ -67,12 +69,12 @@ namespace PotionWright.UI
         {
             bool success = _shopService.TryPurchaseItem(definition, 1);
 
-            _view.ShowPurchaseResult(success);
+            _shopView.ShowPurchaseResult(success);
         }
 
         public void Dispose()
         {
-            _view.OnPurchaseRequested -= OnPurchaseRequested;
+            _shopView.OnPurchaseRequested -= OnPurchaseRequested;
         }
     }
 }
