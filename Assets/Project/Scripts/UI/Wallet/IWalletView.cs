@@ -1,4 +1,4 @@
-namespace PotionWright.UI.Wallet
+namespace PotionWright.UI
 {
     public interface IWalletView
     {

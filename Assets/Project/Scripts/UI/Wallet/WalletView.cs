@@ -1,7 +1,7 @@
 using UnityEngine;
 using TMPro;
 
-namespace PotionWright.UI.Wallet
+namespace PotionWright.UI
 {
     public class WalletView : MonoBehaviour, IWalletView
     {
