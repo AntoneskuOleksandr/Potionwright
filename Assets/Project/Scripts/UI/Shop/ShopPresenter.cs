@@ -1,9 +1,8 @@
-using NUnit.Framework;
 using PotionWright.Items;
 using PotionWright.Items.Catalog;
 using PotionWright.Shop;
 using System;
-using System.Linq;
+using System.Collections.Generic;
 
 namespace PotionWright.UI
 {
@@ -19,7 +18,21 @@ namespace PotionWright.UI
             _itemCatalog = itemCatalog;
             _view = view;
 
-            var items = _itemCatalog.Items.Select(MapToViewData).ToList();
+            _view.OnPurchaseRequested += OnPurchaseRequested;
+
+            ShowItems();
+        }
+
+        private void ShowItems()
+        {
+            var items = new List<ShopItemViewData>();
+
+            foreach (var definition in _itemCatalog.Items)
+            {
+                items.Add(MapToViewData(definition));
+            }
+
+            _view.ShowItems(items);
         }
 
         private ShopItemViewData MapToViewData(ItemDefinition definition)
@@ -37,13 +50,29 @@ namespace PotionWright.UI
 
         private string FormatAttributes(ItemDefinition definition)
         {
-            if(definition.Attributes == null || definition.Attributes.Count == 0)
-                return "None";)
+            if (definition is not IDefaultAttributeSource source)
+                return "None";
+
+            var attributes = new List<string>();
+
+            foreach (var attribute in source.DefaultAttributes)
+            {
+                attributes.Add($"{attribute.AttributeDefinition.DisplayName}: {attribute.Value}");
+            }
+
+            return attributes.Count > 0 ? string.Join(", ", attributes) : "None";
+        }
+
+        private void OnPurchaseRequested(ItemDefinition definition)
+        {
+            bool success = _shopService.TryPurchaseItem(definition, 1);
+
+            _view.ShowPurchaseResult(success);
         }
 
         public void Dispose()
         {
-            throw new NotImplementedException();
+            _view.OnPurchaseRequested -= OnPurchaseRequested;
         }
     }
 }
