@@ -8,6 +8,13 @@ namespace PotionWright.UI
     {
         [SerializeField] private TMP_Text balanceText;
 
+        private void Awake()
+        {
+            if(balanceText == null)
+            {
+                throw new InvalidOperationException("Balance text reference is not set in the inspector.");
+            }
+        }
 
         public void SetBalance(int balance)
         {

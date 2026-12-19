@@ -3,6 +3,7 @@ using PotionWright.Items;
 using PotionWright.Items.Catalog;
 using PotionWright.Shop;
 using PotionWright.UI;
+using System;
 using UnityEngine;
 
 namespace PotionWright.Bootstrap
@@ -27,6 +28,12 @@ namespace PotionWright.Bootstrap
             _itemInstanceFactory = new ItemInstanceFactory();
 
             _wallet = new Wallet(startingBalance);
+
+            if (walletView == null)
+            {
+                throw new InvalidOperationException("Wallet view reference is not set in the inspector.");
+            }
+
             _walletPresenter = new WalletPresenter(_wallet, walletView);
 
             _shopService = new ShopService(_wallet, _inventory, itemCatalog, _itemInstanceFactory);
@@ -34,7 +41,7 @@ namespace PotionWright.Bootstrap
 
         private void OnDestroy()
         {
-            _walletPresenter.Dispose();
+            _walletPresenter?.Dispose();
         }
     }
 }
