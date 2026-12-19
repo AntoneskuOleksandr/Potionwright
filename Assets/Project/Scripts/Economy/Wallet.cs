@@ -24,6 +24,10 @@ namespace PotionWright.Economy
             {
                 throw new ArgumentOutOfRangeException(nameof(amount), "Amount to add cannot be negative.");
             }
+
+            if (amount == 0)
+                return;
+
             _balance += amount;
 
             OnBalanceChanged?.Invoke(_balance);
@@ -37,6 +41,9 @@ namespace PotionWright.Economy
             }
             if (_balance >= amount)
             {
+                if (amount == 0)
+                    return true;
+
                 _balance -= amount;
 
                 OnBalanceChanged?.Invoke(_balance);

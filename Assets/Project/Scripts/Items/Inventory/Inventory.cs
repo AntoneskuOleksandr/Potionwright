@@ -30,13 +30,13 @@ public class Inventory
         {
             InventoryEntry updatedEntry = new InventoryEntry(existingEntry.ItemInstance, existingEntry.Quantity + quantity);
             entries[entries.IndexOf(existingEntry)] = updatedEntry;
-            OnChanged?.Invoke();
         }
         else
         {
             entries.Add(new InventoryEntry(itemInstance, quantity));
-            OnChanged?.Invoke();
         }
+
+        OnChanged?.Invoke();
     }
 
     public bool TryRemoveItem(ItemInstance itemInstance, int quantity)
