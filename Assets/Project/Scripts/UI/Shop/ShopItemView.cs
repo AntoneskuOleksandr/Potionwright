@@ -2,6 +2,7 @@ using UnityEngine;
 using TMPro;
 using System;
 using UnityEngine.UI;
+using PotionWright.Items;
 
 namespace PotionWright.UI
 {
@@ -13,6 +14,10 @@ namespace PotionWright.UI
         [SerializeField] private Button buyButton;
         [SerializeField] private TMP_Text itemPriceText;
         [SerializeField] private TMP_Text itemAttributesText;
+
+        public event Action<ItemDefinition> OnPurchaseRequested;
+
+        private ItemDefinition _itemDefinition;
 
         private void Awake()
         {
@@ -28,15 +33,23 @@ namespace PotionWright.UI
                 throw new NullReferenceException("itemPriceText is not assigned in the inspector.");
             if (itemAttributesText == null)
                 throw new NullReferenceException("itemAttributesText is not assigned in the inspector.");
+
+            buyButton.onClick.AddListener(OnBuyButtonClicked);
         }
 
         public void Bind(ShopItemViewData data)
         {
+            _itemDefinition = data.Definition;
             itemNameText.text = data.Name;
             itemDescriptionText.text = data.Description;
             itemIcon.sprite = data.Icon;
             itemPriceText.text = $"Price: {data.Price}";
             itemAttributesText.text = $"Attributes: {data.Attributes}";
+        }
+
+        private void OnBuyButtonClicked()
+        {
+            OnPurchaseRequested?.Invoke(_itemDefinition);
         }
     }
 }

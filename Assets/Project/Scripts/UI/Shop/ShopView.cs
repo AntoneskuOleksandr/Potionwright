@@ -26,7 +26,17 @@ namespace PotionWright.UI
 
         public void ShowItems(IReadOnlyList<ShopItemViewData> items)
         {
-            throw new NotImplementedException();
+            foreach (var item in items)
+            {
+                var itemView = Instantiate(itemPrefab, itemsContainer);
+                itemView.Bind(item);
+                itemView.OnPurchaseRequested += HandlePurchaseRequested;
+            }
+        }
+
+        private void HandlePurchaseRequested(ItemDefinition itemDefinition)
+        {
+            OnPurchaseRequested?.Invoke(itemDefinition);
         }
 
         public void ShowPurchaseResult(bool success)
