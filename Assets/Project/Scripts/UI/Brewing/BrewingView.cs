@@ -29,8 +29,7 @@ namespace PotionWright.UI
             brewButton.interactable = false;
         }
 
-        public void ShowSelectedIngredients(
-            IReadOnlyList<BrewingIngredientViewData> ingredients)
+        public void ShowSelectedIngredients(IReadOnlyList<BrewingIngredientViewData> ingredients)
         {
             foreach (Transform child in ingredientsContainer)
             {

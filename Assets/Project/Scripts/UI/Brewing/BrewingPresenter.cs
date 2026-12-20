@@ -16,10 +16,7 @@ namespace PotionWright.UI
 
         private bool _isBrewing;
 
-        public BrewingPresenter(
-            Inventory inventory,
-            BrewingService brewingService,
-            IBrewingView view)
+        public BrewingPresenter(Inventory inventory, BrewingService brewingService, IBrewingView view)
         {
             _inventory = inventory;
             _brewingService = brewingService;
@@ -88,15 +85,12 @@ namespace PotionWright.UI
 
             OnInventoryChanged();
 
-            _view.ShowFeedback(success
-                ? "Potion brewed successfully!"
-                : "Unable to brew potion!");
+            _view.ShowFeedback(success ? "Potion brewed successfully!" : "Unable to brew potion!");
         }
 
         private int GetSelectedQuantity(ItemInstance item)
         {
-            return _selectedIngredients.Count(
-                selected => ReferenceEquals(selected, item));
+            return _selectedIngredients.Count(selected => ReferenceEquals(selected, item));
         }
 
         private int GetAvailableQuantity(ItemInstance item)
@@ -131,7 +125,7 @@ namespace PotionWright.UI
 
         private void RenderSelectedIngredients()
         {
-            var ingredients = _selectedIngredients
+            List<BrewingIngredientViewData> ingredients = _selectedIngredients
                 .GroupBy(item => item)
                 .Select(group => new BrewingIngredientViewData
                 {
@@ -154,8 +148,7 @@ namespace PotionWright.UI
                 return;
             }
 
-            var preview = _brewingService.GetPreview(
-                _selectedIngredients);
+            ItemInstance preview = _brewingService.GetPreview(_selectedIngredients);
 
             if (preview == null)
             {
@@ -168,8 +161,7 @@ namespace PotionWright.UI
             {
                 Name = preview.Definition.DisplayName,
                 Icon = preview.Definition.Icon,
-                Attributes = AttributeTextFormatter.FormatAttributes(
-                    preview.AttributeValues)
+                Attributes = AttributeTextFormatter.FormatAttributes(preview.AttributeValues)
             });
 
             _view.ShowFeedback("Recipe matched!");

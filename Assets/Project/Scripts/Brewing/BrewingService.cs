@@ -23,8 +23,7 @@ namespace PotionWright.Brewing
             _inventory = inventory;
         }
 
-        public ItemInstance GetPreview(
-            IReadOnlyList<ItemInstance> selectedItems)
+        public ItemInstance GetPreview(IReadOnlyList<ItemInstance> selectedItems)
         {
             if (selectedItems == null || selectedItems.Count == 0)
                 return null;
@@ -47,11 +46,9 @@ namespace PotionWright.Brewing
             if (recipe == null || recipe.PotionDefinition == null)
                 return null;
 
-            var attributes = _potionAttributeCalculator
-                .CalculateAttributes(selectedItems);
+            var attributes = _potionAttributeCalculator.CalculateAttributes(selectedItems);
 
-            return _itemInstanceFactory.CreateItemInstance(
-                recipe.PotionDefinition, attributes);
+            return _itemInstanceFactory.CreateItemInstance(recipe.PotionDefinition, attributes);
         }
 
         public bool TryBrew(IReadOnlyList<ItemInstance> selectedItems)
@@ -61,11 +58,10 @@ namespace PotionWright.Brewing
             if (potion == null)
                 return false;
 
-            var requiredIngredients = selectedItems
+            Dictionary<ItemInstance, int> requiredIngredients = selectedItems
                 .GroupBy(item => item)
                 .ToDictionary(group => group.Key, group => group.Count());
 
-            // Validate all ingredients before modifying inventory.
             foreach (var pair in requiredIngredients)
             {
                 bool hasEnough = _inventory.Entries.Any(entry =>
@@ -76,14 +72,12 @@ namespace PotionWright.Brewing
                     return false;
             }
 
-            var consumedIngredients =
-                new List<KeyValuePair<ItemInstance, int>>();
+            List<KeyValuePair<ItemInstance, int>> consumedIngredients = new List<KeyValuePair<ItemInstance, int>>();
 
             foreach (var pair in requiredIngredients)
             {
                 if (!_inventory.TryRemoveItem(pair.Key, pair.Value))
                 {
-                    // Restore previously consumed ingredients.
                     foreach (var consumed in consumedIngredients)
                         _inventory.AddItem(consumed.Key, consumed.Value);
 
