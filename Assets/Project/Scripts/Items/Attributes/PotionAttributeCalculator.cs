@@ -4,13 +4,19 @@ namespace PotionWright.Items
 {
     public class PotionAttributeCalculator
     {
-        public List<AttributeValue> CalculateAttributes(List<IngredientDefinition> ingredients)
+        public Dictionary<AttributeValue, float> CalculateAttributes(List<ItemInstance> items)
         {
-            List<AttributeValue> attributes = new List<AttributeValue>();
+            Dictionary<AttributeValue, float> attributes = new Dictionary<AttributeValue, float>();
 
-            foreach(var ingredient in ingredients)
+            foreach (var item in items)
             {
-                ingredient.DefaultAttributes
+                foreach (var attribute in item.Attributes)
+                {
+                    if (attributes.TryGetValue(attribute, out float value))
+                        attributes[attribute] = value + attribute.Value;
+                    else
+                        attributes.Add(attribute, attribute.Value);
+                }
             }
 
             return attributes;
