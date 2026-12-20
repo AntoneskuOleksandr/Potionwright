@@ -29,14 +29,20 @@ namespace PotionWright.UI
 
         private void RenderItems()
         {
-            var items = new List<InventoryItemViewData>();
+            List<InventoryItemViewData> ingredients = new List<InventoryItemViewData>();
+            List<InventoryItemViewData> otherItems = new List<InventoryItemViewData>();
 
             foreach (var entry in _inventory.Entries)
             {
-                items.Add(MapToViewData(entry));
+                if (entry.ItemInstance.Definition is IngredientDefinition)
+                    ingredients.Add(MapToViewData(entry));
+                else
+                    otherItems.Add(MapToViewData(entry));
             }
 
-            _inventoryView.ShowItems(items.OrderBy(item => item.Name).ToList());
+            ingredients.AddRange(otherItems);
+
+            _inventoryView.ShowItems(ingredients);
         }
 
         private InventoryItemViewData MapToViewData(InventoryEntry entry)
