@@ -10,14 +10,14 @@ public class DefaultItemComparer : IItemComparer
 
     public bool AreEquivalent(ItemInstance first, ItemInstance second)
     {
-        if (!HaveSameDefinition(first, second) || first.Attributes.Count != second.Attributes.Count)
+        if (!HaveSameDefinition(first, second) || first.AttributeValues.Count != second.AttributeValues.Count)
         {
             return false;
         }
 
-        foreach (var attribute in first.Attributes)
+        foreach (var attribute in first.AttributeValues)
         {
-            AttributeValue matchingAttribute = second.Attributes.FirstOrDefault(a => a.AttributeDefinition == attribute.AttributeDefinition);
+            AttributeValue matchingAttribute = second.AttributeValues.FirstOrDefault(a => a.AttributeDefinition == attribute.AttributeDefinition);
 
             if (matchingAttribute.AttributeDefinition == null || matchingAttribute.Value != attribute.Value)
             {

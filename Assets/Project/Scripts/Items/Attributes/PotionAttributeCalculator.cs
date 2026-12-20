@@ -4,18 +4,18 @@ namespace PotionWright.Items
 {
     public class PotionAttributeCalculator
     {
-        public Dictionary<AttributeValue, float> CalculateAttributes(List<ItemInstance> items)
+        public Dictionary<AttributeDefinition, float> CalculateAttributes(List<ItemInstance> items)
         {
-            Dictionary<AttributeValue, float> attributes = new Dictionary<AttributeValue, float>();
+            Dictionary<AttributeDefinition, float> attributes = new Dictionary<AttributeDefinition, float>();
 
             foreach (var item in items)
             {
-                foreach (var attribute in item.Attributes)
+                foreach (var attributeValue in item.AttributeValues)
                 {
-                    if (attributes.TryGetValue(attribute, out float value))
-                        attributes[attribute] = value + attribute.Value;
+                    if (attributes.TryGetValue(attributeValue.AttributeDefinition, out float value))
+                        attributes[attributeValue.AttributeDefinition] = value + attributeValue.Value;
                     else
-                        attributes.Add(attribute, attribute.Value);
+                        attributes.Add(attributeValue.AttributeDefinition, attributeValue.Value);
                 }
             }
 

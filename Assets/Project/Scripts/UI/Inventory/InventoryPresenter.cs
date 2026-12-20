@@ -46,7 +46,7 @@ namespace PotionWright.UI
                 Name = definition.DisplayName,
                 Icon = definition.Icon,
                 Quantity = entry.Quantity,
-                Attributes = AttributeTextFormatter.FormatAttributes(entry.ItemInstance.Attributes)
+                Attributes = AttributeTextFormatter.FormatAttributes(entry.ItemInstance.AttributeValues)
             };
         }
 

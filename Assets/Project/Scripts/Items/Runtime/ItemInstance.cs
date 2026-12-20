@@ -6,11 +6,11 @@ namespace PotionWright.Items
     public class ItemInstance
     {
         public ItemDefinition Definition { get; }
-        public IReadOnlyList<AttributeValue> Attributes { get; }
+        public IReadOnlyList<AttributeValue> AttributeValues { get; }
         public ItemInstance(ItemDefinition definition, IReadOnlyList<AttributeValue> attributes = null)
         {
             Definition = definition;
-            Attributes = attributes != null
+            AttributeValues = attributes != null
                 ? new List<AttributeValue>(attributes)
                 : Array.Empty<AttributeValue>();
         }
