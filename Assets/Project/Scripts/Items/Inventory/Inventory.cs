@@ -70,7 +70,7 @@ public class Inventory
         return false;
     }
 
-    public int GetQuantity(ItemInstance itemInstance)
+    public int GetStackQuantity(ItemInstance itemInstance)
     {
         foreach (var entry in entries)
         {
@@ -79,12 +79,5 @@ public class Inventory
         }
 
         return 0;
-    }
-
-    public int GetQuantity(ItemDefinition definition)
-    {
-        return entries
-            .Where(entry => entry.ItemInstance.Definition == definition)
-            .Sum(entry => entry.Quantity);
     }
 }

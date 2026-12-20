@@ -70,11 +70,7 @@ namespace PotionWright.Brewing
 
             foreach (var pair in requiredIngredients)
             {
-                bool hasEnough = _inventory.Entries.Any(entry =>
-                    ReferenceEquals(entry.ItemInstance, pair.Key) &&
-                    entry.Quantity >= pair.Value);
-
-                if (!hasEnough)
+                if (_inventory.GetStackQuantity(pair.Key) < pair.Value)
                     return false;
             }
 
