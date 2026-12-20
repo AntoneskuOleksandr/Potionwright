@@ -60,36 +60,8 @@ namespace PotionWright.Brewing
 
             Dictionary<ItemInstance, int> requiredIngredients = new();
 
-            foreach (var item in selectedItems)
-            {
-                if (requiredIngredients.TryGetValue(item, out int quantity))
-                    requiredIngredients[item] = quantity + 1;
-                else
-                    requiredIngredients.Add(item, 1);
-            }
-
-            foreach (var pair in requiredIngredients)
-            {
-                if (_inventory.GetStackQuantity(pair.Key) < pair.Value)
-                    return false;
-            }
-
-            List<ItemInstance> consumedIngredients = new();
-
-            foreach (var requiredIngredient in requiredIngredients)
-            {
-                if (!_inventory.TryRemoveItem(requiredIngredient.Key, requiredIngredient.Value))
-                {
-                    foreach (var consumed in consumedIngredients)
-                    {
-                        _inventory.AddItem(consumed, requiredIngredients[consumed]);
-                    }
-
-                    return false;
-                }
-
-                consumedIngredients.Add(requiredIngredient.Key);
-            }
+            if (!_inventory.TryRemoveItems(requiredIngredients))
+                return false;
 
             _inventory.AddItem(potion, 1);
 

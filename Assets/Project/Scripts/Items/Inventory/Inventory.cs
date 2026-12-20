@@ -39,35 +39,35 @@ public class Inventory
         OnChanged?.Invoke();
     }
 
-    public bool TryRemoveItem(ItemInstance itemInstance, int quantity)
+    public bool TryRemoveItems(IReadOnlyDictionary<ItemInstance, int> items)
     {
-        if (quantity <= 0)
+        foreach (var pair in items)
         {
-            throw new ArgumentException("Quantity must be greater than zero.", nameof(quantity));
+            if (pair.Value <= 0 ||
+                GetStackQuantity(pair.Key) < pair.Value)
+                return false;
         }
 
-        InventoryEntry existingEntry = entries.Find(entry => ReferenceEquals(entry.ItemInstance, itemInstance));
-
-        if (existingEntry != null)
+        foreach (var pair in items)
         {
-            if (existingEntry.Quantity > quantity)
-            {
-                InventoryEntry updatedEntry = new InventoryEntry(existingEntry.ItemInstance, existingEntry.Quantity - quantity);
-                entries[entries.IndexOf(existingEntry)] = updatedEntry;
+            InventoryEntry entry = entries.Find(
+                entry => ReferenceEquals(entry.ItemInstance, pair.Key));
 
-                OnChanged?.Invoke();
-                return true;
+            if (entry.Quantity == pair.Value)
+            {
+                entries.Remove(entry);
             }
-            else if (existingEntry.Quantity == quantity)
+            else
             {
-                entries.Remove(existingEntry);
-
-                OnChanged?.Invoke();
-                return true;
+                entries[entries.IndexOf(entry)] =
+                    new InventoryEntry(entry.ItemInstance,
+                        entry.Quantity - pair.Value);
             }
         }
 
-        return false;
+        OnChanged?.Invoke();
+
+        return true;
     }
 
     public int GetStackQuantity(ItemInstance itemInstance)
