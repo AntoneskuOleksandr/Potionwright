@@ -74,19 +74,21 @@ namespace PotionWright.Brewing
                     return false;
             }
 
-            List<KeyValuePair<ItemInstance, int>> consumedIngredients = new List<KeyValuePair<ItemInstance, int>>();
+            List<ItemInstance> consumedIngredients = new();
 
-            foreach (var pair in requiredIngredients)
+            foreach (var requiredIngredient in requiredIngredients)
             {
-                if (!_inventory.TryRemoveItem(pair.Key, pair.Value))
+                if (!_inventory.TryRemoveItem(requiredIngredient.Key, requiredIngredient.Value))
                 {
                     foreach (var consumed in consumedIngredients)
-                        _inventory.AddItem(consumed.Key, consumed.Value);
+                    {
+                        _inventory.AddItem(consumed, requiredIngredients[consumed]);
+                    }
 
                     return false;
                 }
 
-                consumedIngredients.Add(pair);
+                consumedIngredients.Add(requiredIngredient.Key);
             }
 
             _inventory.AddItem(potion, 1);
