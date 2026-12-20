@@ -6,9 +6,16 @@ namespace PotionWright.Brewing
     public class BrewingService
     {
         private readonly RecipeMatcher _recipeMatcher;
-        public BrewingService(RecipeMatcher recipeMatcher)
+        private readonly PotionAttributeCalculator _potionAttributeCalculator;
+        private readonly ItemInstanceFactory _itemInstanceFactory;
+
+        public BrewingService(RecipeMatcher recipeMatcher,
+            PotionAttributeCalculator potionAttributeCalculator,
+            ItemInstanceFactory itemInstanceFactory)
         {
             _recipeMatcher = recipeMatcher;
+            _potionAttributeCalculator = potionAttributeCalculator;
+            _itemInstanceFactory = itemInstanceFactory;
         }
 
         public ItemInstance GetPreview(IReadOnlyList<ItemInstance> selectedItems)
@@ -28,7 +35,9 @@ namespace PotionWright.Brewing
 
             RecipeDefinition recipe = _recipeMatcher.FindMatch(ingredients);
 
+            _potionAttributeCalculator.CalculateAttributes(selectedItems);
 
+            _itemInstanceFactory.CreateItemInstance(recipe.PotionDefinition);
 
             return null;
         }

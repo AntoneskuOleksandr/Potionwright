@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using static UnityEngine.EventSystems.EventTrigger;
 
 namespace PotionWright.Items
 {
@@ -19,13 +20,14 @@ namespace PotionWright.Items
                 }
             }
 
-            List<AttributeValue> attributeValues = new List<AttributeValue>();
+            List<AttributeValue> result = new List<AttributeValue>();
 
             foreach(var attribute in attributes)
             {
+                result.Add(new AttributeValue(attribute.Key, attribute.Value));
             }
 
-            return attributeValues;
+            return result;
         }
     }
 }
