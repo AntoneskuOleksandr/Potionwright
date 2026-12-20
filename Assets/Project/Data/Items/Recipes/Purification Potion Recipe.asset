@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aec6a64cbc4df104aac5f1eef6cf2511, type: 3}
+  m_Name: Purification Potion Recipe
+  m_EditorClassIdentifier: PotionWright.Runtime::PotionWright.Items.RecipeDefinition
+  displayName: Purification Potion Recipe
+  description: 
+  icon: {fileID: 0}
+  ingredients:
+  - ingredient: {fileID: 11400000, guid: 40b139d12e4122647a48b06b4f41c678, type: 2}
+    quantity: 2
+  - ingredient: {fileID: 11400000, guid: 17d80d31b1a971a45b26daff20219e11, type: 2}
+    quantity: 1
+  potionDefinition: {fileID: 11400000, guid: 99aafd1ee89dbfd498297472d3f6256d, type: 2}

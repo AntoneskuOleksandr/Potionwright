@@ -18,7 +18,7 @@ MonoBehaviour:
   basePrice: 10
   isStackable: 1
   attributes:
-  - AttributeDefinition: {fileID: 11400000, guid: 0188b25da68b12b4fad9688f833b6066, type: 2}
-    Value: 40
-  - AttributeDefinition: {fileID: 11400000, guid: 22c5ff344fea6f34c857fb269bf71d30, type: 2}
-    Value: 10
+  - attributeDefinition: {fileID: 11400000, guid: 0188b25da68b12b4fad9688f833b6066, type: 2}
+    value: 40
+  - attributeDefinition: {fileID: 11400000, guid: 22c5ff344fea6f34c857fb269bf71d30, type: 2}
+    value: 10
