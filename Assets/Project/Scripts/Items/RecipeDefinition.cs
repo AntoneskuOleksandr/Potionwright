@@ -7,10 +7,10 @@ namespace PotionWright.Items
     [CreateAssetMenu(fileName = "New Recipe Definition", menuName = "PotionWright/Items/Recipe Definition")]
     public class RecipeDefinition : Definition
     {
-        [SerializeField] private List<RecipeIngredient> ingredients;
+        [SerializeField] private List<RecipeIngredient> recipeIngredients;
         [SerializeField] private PotionDefinition potionDefinition;
 
-        public IReadOnlyList<RecipeIngredient> Ingredients => ingredients;
+        public IReadOnlyList<RecipeIngredient> RecipeIngredients => recipeIngredients;
         public PotionDefinition PotionDefinition => potionDefinition;
     }
 }
