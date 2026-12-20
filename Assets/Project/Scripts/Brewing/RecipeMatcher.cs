@@ -16,6 +16,9 @@ namespace PotionWright.Brewing
         {
             foreach (var recipe in _recipeCatalog.Recipes)
             {
+                if (recipe.RecipeIngredients.Count != selectedIngredients.Count)
+                    continue;
+
                 bool isMatch = true;
 
                 foreach (var recipeIngredient in recipe.RecipeIngredients)
