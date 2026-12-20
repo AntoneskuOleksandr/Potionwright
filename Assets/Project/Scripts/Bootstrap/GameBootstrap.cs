@@ -77,6 +77,7 @@ namespace PotionWright.Bootstrap
 
         private void Start()
         {
+            _walletPresenter.Initialize();
             _shopPresenter.Initialize();
             _inventoryPresenter.Initialize();
             _brewingPresenter.Initialize();
