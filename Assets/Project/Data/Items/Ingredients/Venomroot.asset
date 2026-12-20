@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PotionWright.Items.IngredientDefinition
   displayName: Venomroot
   description: A highly toxic root used in poisonous mixtures.
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 97b696834e124a33aa5a87b514dc91fd, type: 3}
   basePrice: 8
   isStackable: 1
   attributes:

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PotionWright.Items.IngredientDefinition
   displayName: Sunberry
   description: A common sweet berry with mild restorative effects.
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 74e9393a14054facbb0ac092f299ac53, type: 3}
   basePrice: 5
   isStackable: 1
   attributes:
