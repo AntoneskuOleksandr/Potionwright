@@ -58,9 +58,15 @@ namespace PotionWright.Brewing
             if (potion == null)
                 return false;
 
-            Dictionary<ItemInstance, int> requiredIngredients = selectedItems
-                .GroupBy(item => item)
-                .ToDictionary(group => group.Key, group => group.Count());
+            Dictionary<ItemInstance, int> requiredIngredients = new();
+
+            foreach (var item in selectedItems)
+            {
+                if (requiredIngredients.TryGetValue(item, out int quantity))
+                    requiredIngredients[item] = quantity + 1;
+                else
+                    requiredIngredients.Add(item, 1);
+            }
 
             foreach (var pair in requiredIngredients)
             {
