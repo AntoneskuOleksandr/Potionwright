@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PotionWright.Items.IngredientDefinition
   displayName: Moonflower
   description: A rare flower with powerful healing properties.
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: f17842eaf7f44453a5160e8b37f52610, type: 3}
   basePrice: 20
   isStackable: 1
   attributes:
