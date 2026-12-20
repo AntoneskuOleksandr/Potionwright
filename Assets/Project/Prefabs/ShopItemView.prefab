@@ -35,7 +35,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 88, y: 88}
+  m_SizeDelta: {x: 76, y: 76}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &18000104
 CanvasRenderer:
@@ -171,8 +171,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 606, y: -16}
-  m_SizeDelta: {x: 138, y: 104}
+  m_AnchoredPosition: {x: 510, y: -16}
+  m_SizeDelta: {x: 104, y: 104}
   m_Pivot: {x: 0, y: 1}
 --- !u!1 &85104578
 GameObject:
@@ -211,7 +211,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 0, y: -40}
-  m_SizeDelta: {x: 138, y: 54}
+  m_SizeDelta: {x: 104, y: 54}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &85104582
 CanvasRenderer:
@@ -443,6 +443,7 @@ GameObject:
   - component: {fileID: 736948795}
   - component: {fileID: 736948797}
   - component: {fileID: 736948796}
+  - component: {fileID: 2900000000}
   m_Layer: 5
   m_Name: ItemIcon
   m_TagString: Untagged
@@ -467,8 +468,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 16, y: -24}
-  m_SizeDelta: {x: 88, y: 88}
+  m_AnchoredPosition: {x: 12, y: -28}
+  m_SizeDelta: {x: 76, y: 76}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &736948797
 CanvasRenderer:
@@ -508,6 +509,21 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &2900000000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 736948794}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7b5cf4c49582bd6fa4a3f37d643a4a4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PotionWright.Runtime::PotionWright.UI.ItemIconView
+  icon: {fileID: 736948796}
+  iconFallback: {fileID: 18000103}
+  palette: {fileID: 11400000, guid: d2890598135b10fb4ad7146742368d6d, type: 2}
 --- !u!1 &865577358
 GameObject:
   m_ObjectHideFlags: 0
@@ -548,7 +564,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 760, y: 136}
+  m_SizeDelta: {x: 626, y: 136}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &865577363
 MonoBehaviour:
@@ -594,8 +610,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: PotionWright.Runtime::PotionWright.UI.ShopItemView
   itemNameText: {fileID: 973826894}
   itemDescriptionText: {fileID: 1476926838}
-  itemIcon: {fileID: 736948796}
-  itemIconFallback: {fileID: 18000103}
+  itemIconView: {fileID: 2900000000}
   buyButton: {fileID: 85104580}
   itemPriceText: {fileID: 1732289591}
   itemAttributesText: {fileID: 1236610825}
@@ -620,9 +635,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.LayoutElement
   m_IgnoreLayout: 0
-  m_MinWidth: 760
+  m_MinWidth: 626
   m_MinHeight: 136
-  m_PreferredWidth: 760
+  m_PreferredWidth: 626
   m_PreferredHeight: 136
   m_FlexibleWidth: 0
   m_FlexibleHeight: 0
@@ -664,7 +679,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 470, y: 30}
+  m_SizeDelta: {x: 396, y: 30}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &973826895
 CanvasRenderer:
@@ -801,7 +816,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 0, y: -84}
-  m_SizeDelta: {x: 470, y: 28}
+  m_SizeDelta: {x: 396, y: 28}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &1236610826
 CanvasRenderer:
@@ -938,8 +953,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 120, y: -12}
-  m_SizeDelta: {x: 470, y: 112}
+  m_AnchoredPosition: {x: 100, y: -12}
+  m_SizeDelta: {x: 396, y: 112}
   m_Pivot: {x: 0, y: 1}
 --- !u!1 &1476926836
 GameObject:
@@ -976,7 +991,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 0, y: -34}
-  m_SizeDelta: {x: 470, y: 46}
+  m_SizeDelta: {x: 396, y: 46}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &1476926839
 CanvasRenderer:
@@ -1113,7 +1128,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 138, y: 32}
+  m_SizeDelta: {x: 104, y: 32}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &1732289592
 CanvasRenderer:
@@ -1170,8 +1185,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 20
-  m_fontSizeBase: 20
+  m_fontSize: 18
+  m_fontSizeBase: 18
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18

@@ -1,17 +1,14 @@
 using PotionWright.Items;
 using System;
 using System.Collections.Generic;
-using System.Linq;
 
 public class Inventory
 {
-    private List<InventoryEntry> entries = new List<InventoryEntry>();
-
     public IReadOnlyList<InventoryEntry> Entries => entries;
-
     public event Action OnChanged;
 
-    private IItemComparer _itemComparer;
+    private readonly List<InventoryEntry> entries = new List<InventoryEntry>();
+    private readonly IItemComparer _itemComparer;
 
     public Inventory(IItemComparer itemComparer)
     {
@@ -20,16 +17,18 @@ public class Inventory
 
     public void AddItem(ItemInstance itemInstance, int quantity)
     {
-        if (quantity <= 0)
-        {
-            throw new ArgumentException("Quantity must be greater than zero.", nameof(quantity));
-        }
+        if (itemInstance == null)
+            throw new ArgumentNullException(nameof(itemInstance));
 
-        InventoryEntry existingEntry = entries.Find(entry => _itemComparer.CanStack(entry.ItemInstance, itemInstance));
-        if (existingEntry != null)
+        if (quantity <= 0)
+            throw new ArgumentException("Quantity must be greater than zero.", nameof(quantity));
+
+        int index = entries.FindIndex(entry => _itemComparer.CanStack(entry.ItemInstance, itemInstance));
+
+        if (index >= 0)
         {
-            InventoryEntry updatedEntry = new InventoryEntry(existingEntry.ItemInstance, existingEntry.Quantity + quantity);
-            entries[entries.IndexOf(existingEntry)] = updatedEntry;
+            InventoryEntry entry = entries[index];
+            entries[index] = new InventoryEntry(entry.ItemInstance, entry.Quantity + quantity);
         }
         else
         {
@@ -39,48 +38,43 @@ public class Inventory
         OnChanged?.Invoke();
     }
 
-    public bool TryRemoveItem(ItemInstance itemInstance, int quantity)
+    public bool TryRemoveItems(IReadOnlyDictionary<ItemInstance, int> items)
     {
-        if (quantity <= 0)
+        if (items == null || items.Count == 0)
+            return false;
+
+        foreach (var pair in items)
         {
-            throw new ArgumentException("Quantity must be greater than zero.", nameof(quantity));
+            if (pair.Value <= 0 || GetStackQuantity(pair.Key) < pair.Value)
+                return false;
         }
 
-        InventoryEntry existingEntry = entries.Find(entry => ReferenceEquals(entry.ItemInstance, itemInstance));
-
-        if (existingEntry != null)
+        foreach (var pair in items)
         {
-            if (existingEntry.Quantity > quantity)
-            {
-                InventoryEntry updatedEntry = new InventoryEntry(existingEntry.ItemInstance, existingEntry.Quantity - quantity);
-                entries[entries.IndexOf(existingEntry)] = updatedEntry;
+            int index = entries.FindIndex(entry =>
+                ReferenceEquals(entry.ItemInstance, pair.Key));
 
-                OnChanged?.Invoke();
-                return true;
-            }
-            else if (existingEntry.Quantity == quantity)
-            {
-                entries.Remove(existingEntry);
+            InventoryEntry entry = entries[index];
 
-                OnChanged?.Invoke();
-                return true;
-            }
+            if (entry.Quantity == pair.Value)
+                entries.RemoveAt(index);
+            else
+                entries[index] = new InventoryEntry(entry.ItemInstance, entry.Quantity - pair.Value);
         }
 
-        return false;
+        OnChanged?.Invoke();
+
+        return true;
     }
 
-    public int GetQuantity(ItemInstance itemInstance)
+    public int GetStackQuantity(ItemInstance itemInstance)
     {
-        return entries
-            .Where(entry => _itemComparer.AreEquivalent(entry.ItemInstance, itemInstance))
-            .Sum(entry => entry.Quantity);
-    }
+        foreach (var entry in entries)
+        {
+            if (ReferenceEquals(entry.ItemInstance, itemInstance))
+                return entry.Quantity;
+        }
 
-    public int GetQuantity(ItemDefinition definition)
-    {
-        return entries
-            .Where(entry => entry.ItemInstance.Definition == definition)
-            .Sum(entry => entry.Quantity);
+        return 0;
     }
 }

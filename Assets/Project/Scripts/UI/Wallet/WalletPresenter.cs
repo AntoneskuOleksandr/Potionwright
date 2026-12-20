@@ -12,7 +12,10 @@ namespace PotionWright.UI
         {
             _wallet = wallet;
             _view = view;
+        }
 
+        public void Initialize()
+        {
             _wallet.OnBalanceChanged += OnBalanceChanged;
             _view.SetBalance(_wallet.Balance);
         }

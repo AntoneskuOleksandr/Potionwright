@@ -1,3 +1,4 @@
+using PotionWright.Brewing;
 using PotionWright.Economy;
 using PotionWright.Items;
 using PotionWright.Items.Catalog;
@@ -12,11 +13,13 @@ namespace PotionWright.Bootstrap
     {
         [SerializeField] private int startingBalance = 100;
         [SerializeField] private ItemCatalog itemCatalog;
+        [SerializeField] private RecipeCatalog recipeCatalog;
 
         [Header("UI References")]
         [SerializeField] private WalletView walletView;
         [SerializeField] private InventoryView inventoryView;
         [SerializeField] private ShopView shopView;
+        [SerializeField] private BrewingView brewingView;
 
         private Inventory _inventory;
         private InventoryPresenter _inventoryPresenter;
@@ -25,6 +28,8 @@ namespace PotionWright.Bootstrap
         private WalletPresenter _walletPresenter;
         private ShopService _shopService;
         private ShopPresenter _shopPresenter;
+        private BrewingService _brewingService;
+        private BrewingPresenter _brewingPresenter;
 
         private void Awake()
         {
@@ -55,12 +60,29 @@ namespace PotionWright.Bootstrap
             }
 
             _shopPresenter = new ShopPresenter(_shopService, itemCatalog, shopView);
+
+            if (brewingView == null)
+            {
+                throw new InvalidOperationException("Brewing view reference is not set in the inspector.");
+            }
+
+            _brewingService = new BrewingService(
+                new RecipeMatcher(recipeCatalog),
+                new PotionAttributeCalculator(),
+                _itemInstanceFactory,
+                _inventory);
+
+            _brewingPresenter = new BrewingPresenter(_inventory, _brewingService, brewingView);
         }
 
         private void Start()
         {
+            _walletPresenter.Initialize();
             _shopPresenter.Initialize();
             _inventoryPresenter.Initialize();
+            _brewingPresenter.Initialize();
+
+            inventoryView.OnIngredientAddRequested += _brewingPresenter.AddIngredient;
         }
 
         private void OnDestroy()
@@ -68,6 +90,12 @@ namespace PotionWright.Bootstrap
             _walletPresenter?.Dispose();
             _inventoryPresenter?.Dispose();
             _shopPresenter?.Dispose();
+
+            if (_brewingPresenter != null)
+            {
+                inventoryView.OnIngredientAddRequested -= _brewingPresenter.AddIngredient;
+                _brewingPresenter.Dispose();
+            }
         }
     }
 }

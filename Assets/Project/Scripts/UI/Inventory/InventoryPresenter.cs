@@ -1,6 +1,7 @@
 using PotionWright.Items;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace PotionWright.UI
 {
@@ -28,14 +29,20 @@ namespace PotionWright.UI
 
         private void RenderItems()
         {
-            var items = new List<InventoryItemViewData>();
+            List<InventoryItemViewData> ingredients = new List<InventoryItemViewData>();
+            List<InventoryItemViewData> otherItems = new List<InventoryItemViewData>();
 
             foreach (var entry in _inventory.Entries)
             {
-                items.Add(MapToViewData(entry));
+                if (entry.ItemInstance.Definition is IngredientDefinition)
+                    ingredients.Add(MapToViewData(entry));
+                else
+                    otherItems.Add(MapToViewData(entry));
             }
 
-            _inventoryView.ShowItems(items);
+            ingredients.AddRange(otherItems);
+
+            _inventoryView.ShowItems(ingredients);
         }
 
         private InventoryItemViewData MapToViewData(InventoryEntry entry)
@@ -46,7 +53,8 @@ namespace PotionWright.UI
                 Name = definition.DisplayName,
                 Icon = definition.Icon,
                 Quantity = entry.Quantity,
-                Attributes = AttributeTextFormatter.FormatAttributes(entry.ItemInstance.Attributes)
+                Item = entry.ItemInstance,
+                Attributes = AttributeTextFormatter.FormatAttributes(entry.ItemInstance.AttributeValues)
             };
         }
 

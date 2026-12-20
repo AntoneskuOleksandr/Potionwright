@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc229692c49792f4fa8c1eb8ecaeeaae, type: 3}
+  m_Name: RecipeCatalog
+  m_EditorClassIdentifier: PotionWright.Runtime::PotionWright.Items.Catalog.RecipeCatalog
+  recipes:
+  - {fileID: 11400000, guid: a5b943729e867534691311d2fc3c478f, type: 2}
+  - {fileID: 11400000, guid: 64b6d4e1cc1d0664eaa86e219ff5c231, type: 2}
+  - {fileID: 11400000, guid: 874bd1c40ccb2a94bb9726224498e5a9, type: 2}
+  - {fileID: 11400000, guid: 6d0f346e31fdac14ca9428b95fc7d7d2, type: 2}
+  - {fileID: 11400000, guid: 724cb08e311c9214b816e0a713f7373b, type: 2}

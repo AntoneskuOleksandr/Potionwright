@@ -95,13 +95,8 @@ public class ItemComparerTests
         return new ItemInstance(_definition, attributes);
     }
 
-    private AttributeValue Attribute(
-        AttributeDefinition definition, float value)
+    private AttributeValue Attribute(AttributeDefinition definition, float value)
     {
-        return new AttributeValue
-        {
-            AttributeDefinition = definition,
-            Value = value
-        };
+        return new AttributeValue(definition, value);
     }
 }
