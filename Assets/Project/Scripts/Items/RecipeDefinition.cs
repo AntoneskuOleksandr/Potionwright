@@ -8,5 +8,8 @@ namespace PotionWright.Items
     public class RecipeDefinition : Definition
     {
         [SerializeField] private List<RecipeIngredient> ingredients;
+        [SerializeField] private PotionDefinition potionDefinition;
+
+        public PotionDefinition PotionDefinition => potionDefinition;
     }
 }

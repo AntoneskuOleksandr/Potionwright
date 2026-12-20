@@ -20,3 +20,4 @@ MonoBehaviour:
     quantity: 2
   - ingredient: {fileID: 11400000, guid: cb8169cd9f2e4c8499f0b70f993821b1, type: 2}
     quantity: 1
+  potionDefinition: {fileID: 11400000, guid: 69bc37825e1a0694eba58c49f1930009, type: 2}
