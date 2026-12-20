@@ -124,7 +124,7 @@ namespace PotionWright.UI
 
         private void RenderSelectedIngredients()
         {
-            List<BrewingIngredientViewData> ingredients = new List<BrewingIngredientViewData>();
+            List<BrewingIngredientViewData> ingredients = new();
 
             foreach (var entry in _inventory.Entries)
             {
@@ -133,16 +133,21 @@ namespace PotionWright.UI
                 if (quantity == 0)
                     continue;
 
-                ingredients.Add(new BrewingIngredientViewData
-                {
-                    Item = entry.ItemInstance,
-                    Name = entry.ItemInstance.Definition.DisplayName,
-                    Icon = entry.ItemInstance.Definition.Icon,
-                    Quantity = quantity
-                });
+                ingredients.Add(MapToViewData(entry, quantity));
             }
 
             _view.ShowSelectedIngredients(ingredients);
+        }
+
+        private BrewingIngredientViewData MapToViewData(InventoryEntry entry, int quantity)
+        {
+            return new BrewingIngredientViewData
+            {
+                Item = entry.ItemInstance,
+                Name = entry.ItemInstance.Definition.DisplayName,
+                Icon = entry.ItemInstance.Definition.Icon,
+                Quantity = quantity
+            };
         }
 
         private void RenderPreview()
