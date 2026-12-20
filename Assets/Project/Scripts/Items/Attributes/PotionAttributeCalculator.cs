@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using static UnityEngine.EventSystems.EventTrigger;
 
 namespace PotionWright.Items
 {

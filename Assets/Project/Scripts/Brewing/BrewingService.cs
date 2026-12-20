@@ -40,9 +40,9 @@ namespace PotionWright.Brewing
 
             IReadOnlyList<AttributeValue> attributes = _potionAttributeCalculator.CalculateAttributes(selectedItems);
 
-            ItemInstance item = _itemInstanceFactory.CreateItemInstance(recipe.PotionDefinition, attributes);
+            ItemInstance previewItem = _itemInstanceFactory.CreateItemInstance(recipe.PotionDefinition, attributes);
 
-            return item;
+            return previewItem;
         }
     }
 }
