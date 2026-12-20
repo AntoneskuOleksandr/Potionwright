@@ -4,7 +4,7 @@ namespace PotionWright.Items
 {
     public class PotionAttributeCalculator
     {
-        public Dictionary<AttributeDefinition, float> CalculateAttributes(List<ItemInstance> items)
+        public IReadOnlyList<AttributeValue> CalculateAttributes(IReadOnlyList<ItemInstance> items)
         {
             Dictionary<AttributeDefinition, float> attributes = new Dictionary<AttributeDefinition, float>();
 
@@ -19,7 +19,13 @@ namespace PotionWright.Items
                 }
             }
 
-            return attributes;
+            List<AttributeValue> attributeValues = new List<AttributeValue>();
+
+            foreach(var attribute in attributes)
+            {
+            }
+
+            return attributeValues;
         }
     }
 }
