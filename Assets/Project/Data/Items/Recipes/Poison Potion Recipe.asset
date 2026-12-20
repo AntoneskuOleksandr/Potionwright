@@ -15,7 +15,7 @@ MonoBehaviour:
   displayName: Poison Potion Recipe
   description: 
   icon: {fileID: 0}
-  ingredients:
+  recipeIngredients:
   - ingredient: {fileID: 11400000, guid: 52daed2f983caa04b888ba79a2dc51a9, type: 2}
     quantity: 2
   - ingredient: {fileID: 11400000, guid: 6182b684463d0154bb115ffca6d92ea0, type: 2}

@@ -15,7 +15,7 @@ MonoBehaviour:
   displayName: Minor Healing Potion Recipe
   description: 
   icon: {fileID: 0}
-  ingredients:
+  recipeIngredients:
   - ingredient: {fileID: 11400000, guid: 17d80d31b1a971a45b26daff20219e11, type: 2}
     quantity: 3
   potionDefinition: {fileID: 11400000, guid: 04bc98fe585cb5c4ea277694240c6784, type: 2}

@@ -16,17 +16,20 @@ namespace PotionWright.Brewing
         {
             foreach (var recipe in _recipeCatalog.Recipes)
             {
-                if (recipe.RecipeIngredients.Count != selectedIngredients.Count)
-                    return null;
+                bool isMatch = true;
 
                 foreach (var recipeIngredient in recipe.RecipeIngredients)
                 {
-                    selectedIngredients.TryGetValue(recipeIngredient.Ingredient, out int quantity)
-                    if ()
-                        continue;
-
-                    return 
+                    if (!selectedIngredients.TryGetValue(recipeIngredient.Ingredient, out int quantity)
+                        || quantity != recipeIngredient.Quantity)
+                    {
+                        isMatch = false;
+                        break;
+                    }
                 }
+
+                if (isMatch)
+                    return recipe;
             }
 
             return null;

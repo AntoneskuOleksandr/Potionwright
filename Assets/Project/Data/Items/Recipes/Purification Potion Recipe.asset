@@ -15,7 +15,7 @@ MonoBehaviour:
   displayName: Purification Potion Recipe
   description: 
   icon: {fileID: 0}
-  ingredients:
+  recipeIngredients:
   - ingredient: {fileID: 11400000, guid: 40b139d12e4122647a48b06b4f41c678, type: 2}
     quantity: 2
   - ingredient: {fileID: 11400000, guid: 17d80d31b1a971a45b26daff20219e11, type: 2}

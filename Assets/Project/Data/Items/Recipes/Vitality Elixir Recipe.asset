@@ -15,7 +15,7 @@ MonoBehaviour:
   displayName: Vitality Elixir Recipe
   description: 
   icon: {fileID: 0}
-  ingredients:
+  recipeIngredients:
   - ingredient: {fileID: 11400000, guid: 6182b684463d0154bb115ffca6d92ea0, type: 2}
     quantity: 1
   - ingredient: {fileID: 11400000, guid: cb8169cd9f2e4c8499f0b70f993821b1, type: 2}
