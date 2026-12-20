@@ -14,6 +14,8 @@ namespace PotionWright.UI
 
         private readonly List<ItemInstance> _selectedIngredients = new();
 
+        private bool _isBrewing;
+
         public BrewingPresenter(
             Inventory inventory,
             BrewingService brewingService,
@@ -28,6 +30,7 @@ namespace PotionWright.UI
         {
             _view.OnIngredientRemoveRequested += RemoveIngredient;
             _view.OnClearRequested += ClearSelection;
+            _view.OnBrewRequested += Brew;
             _inventory.OnChanged += OnInventoryChanged;
 
             Refresh();
@@ -62,6 +65,34 @@ namespace PotionWright.UI
             Refresh();
         }
 
+        private void Brew()
+        {
+            if (_isBrewing)
+                return;
+
+            _isBrewing = true;
+
+            bool success;
+
+            try
+            {
+                success = _brewingService.TryBrew(_selectedIngredients);
+            }
+            finally
+            {
+                _isBrewing = false;
+            }
+
+            if (success)
+                _selectedIngredients.Clear();
+
+            OnInventoryChanged();
+
+            _view.ShowFeedback(success
+                ? "Potion brewed successfully!"
+                : "Unable to brew potion!");
+        }
+
         private int GetSelectedQuantity(ItemInstance item)
         {
             return _selectedIngredients.Count(
@@ -78,6 +109,9 @@ namespace PotionWright.UI
 
         private void OnInventoryChanged()
         {
+            if (_isBrewing)
+                return;
+
             for (int i = _selectedIngredients.Count - 1; i >= 0; i--)
             {
                 var item = _selectedIngredients[i];
@@ -145,6 +179,7 @@ namespace PotionWright.UI
         {
             _view.OnIngredientRemoveRequested -= RemoveIngredient;
             _view.OnClearRequested -= ClearSelection;
+            _view.OnBrewRequested -= Brew;
             _inventory.OnChanged -= OnInventoryChanged;
         }
     }

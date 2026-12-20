@@ -66,8 +66,11 @@ namespace PotionWright.Bootstrap
                 throw new InvalidOperationException("Brewing view reference is not set in the inspector.");
             }
 
-            _brewingService = new BrewingService(new RecipeMatcher(recipeCatalog), new PotionAttributeCalculator(),
-                _itemInstanceFactory);
+            _brewingService = new BrewingService(
+                new RecipeMatcher(recipeCatalog),
+                new PotionAttributeCalculator(),
+                _itemInstanceFactory,
+                _inventory);
 
             _brewingPresenter = new BrewingPresenter(_inventory, _brewingService, brewingView);
         }

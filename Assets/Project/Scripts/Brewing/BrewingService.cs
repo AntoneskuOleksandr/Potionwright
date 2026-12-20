@@ -1,5 +1,6 @@
 using PotionWright.Items;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace PotionWright.Brewing
 {
@@ -8,19 +9,27 @@ namespace PotionWright.Brewing
         private readonly RecipeMatcher _recipeMatcher;
         private readonly PotionAttributeCalculator _potionAttributeCalculator;
         private readonly ItemInstanceFactory _itemInstanceFactory;
+        private readonly Inventory _inventory;
 
-        public BrewingService(RecipeMatcher recipeMatcher,
+        public BrewingService(
+            RecipeMatcher recipeMatcher,
             PotionAttributeCalculator potionAttributeCalculator,
-            ItemInstanceFactory itemInstanceFactory)
+            ItemInstanceFactory itemInstanceFactory,
+            Inventory inventory)
         {
             _recipeMatcher = recipeMatcher;
             _potionAttributeCalculator = potionAttributeCalculator;
             _itemInstanceFactory = itemInstanceFactory;
+            _inventory = inventory;
         }
 
-        public ItemInstance GetPreview(IReadOnlyList<ItemInstance> selectedItems)
+        public ItemInstance GetPreview(
+            IReadOnlyList<ItemInstance> selectedItems)
         {
-            Dictionary<IngredientDefinition, int> ingredients = new Dictionary<IngredientDefinition, int>();
+            if (selectedItems == null || selectedItems.Count == 0)
+                return null;
+
+            var ingredients = new Dictionary<IngredientDefinition, int>();
 
             foreach (var item in selectedItems)
             {
@@ -35,14 +44,58 @@ namespace PotionWright.Brewing
 
             RecipeDefinition recipe = _recipeMatcher.FindMatch(ingredients);
 
-            if (recipe == null)
+            if (recipe == null || recipe.PotionDefinition == null)
                 return null;
 
-            IReadOnlyList<AttributeValue> attributes = _potionAttributeCalculator.CalculateAttributes(selectedItems);
+            var attributes = _potionAttributeCalculator
+                .CalculateAttributes(selectedItems);
 
-            ItemInstance previewItem = _itemInstanceFactory.CreateItemInstance(recipe.PotionDefinition, attributes);
+            return _itemInstanceFactory.CreateItemInstance(
+                recipe.PotionDefinition, attributes);
+        }
 
-            return previewItem;
+        public bool TryBrew(IReadOnlyList<ItemInstance> selectedItems)
+        {
+            ItemInstance potion = GetPreview(selectedItems);
+
+            if (potion == null)
+                return false;
+
+            var requiredIngredients = selectedItems
+                .GroupBy(item => item)
+                .ToDictionary(group => group.Key, group => group.Count());
+
+            // Validate all ingredients before modifying inventory.
+            foreach (var pair in requiredIngredients)
+            {
+                bool hasEnough = _inventory.Entries.Any(entry =>
+                    ReferenceEquals(entry.ItemInstance, pair.Key) &&
+                    entry.Quantity >= pair.Value);
+
+                if (!hasEnough)
+                    return false;
+            }
+
+            var consumedIngredients =
+                new List<KeyValuePair<ItemInstance, int>>();
+
+            foreach (var pair in requiredIngredients)
+            {
+                if (!_inventory.TryRemoveItem(pair.Key, pair.Value))
+                {
+                    // Restore previously consumed ingredients.
+                    foreach (var consumed in consumedIngredients)
+                        _inventory.AddItem(consumed.Key, consumed.Value);
+
+                    return false;
+                }
+
+                consumedIngredients.Add(pair);
+            }
+
+            _inventory.AddItem(potion, 1);
+
+            return true;
         }
     }
 }

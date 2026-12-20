@@ -53,11 +53,13 @@ namespace PotionWright.UI
         public void ShowPreview(PotionPreviewViewData preview)
         {
             potionPreviewView.Bind(preview);
+            brewButton.interactable = true;
         }
 
         public void ClearPreview()
         {
             potionPreviewView.Clear();
+            brewButton.interactable = false;
         }
 
         public void ShowFeedback(string message)
