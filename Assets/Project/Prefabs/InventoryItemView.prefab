@@ -121,6 +121,7 @@ MonoBehaviour:
   itemIcon: {fileID: 18201104}
   itemIconFallback: {fileID: 18201204}
   itemAttributesText: {fileID: 18201404}
+  addIngredientButton: {fileID: 1900000004}
 --- !u!1 &18201101
 GameObject:
   m_ObjectHideFlags: 0
@@ -1007,7 +1008,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Add"
+  m_text: Add
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -1017,7 +1018,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4291946737
-  m_fontColor: {r: 0.9450980392156862, g: 0.9098039215686274, b: 0.8196078431372549, a: 1}
+  m_fontColor: {r: 0.94509804, g: 0.9098039, b: 0.81960785, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:

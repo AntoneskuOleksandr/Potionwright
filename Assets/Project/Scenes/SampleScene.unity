@@ -4019,9 +4019,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: PotionWright.Runtime::PotionWright.Bootstrap.GameBootstrap
   startingBalance: 100
   itemCatalog: {fileID: 11400000, guid: 5c4515c152b8bd64a8a5c37c7679ccb1, type: 2}
+  recipeCatalog: {fileID: 11400000, guid: ee7fb61d8668e6e4cb1eeeaedec041ad, type: 2}
   walletView: {fileID: 213662075}
   inventoryView: {fileID: 18101005}
   shopView: {fileID: 2135105583}
+  brewingView: {fileID: 1900000009}
 --- !u!1 &2135105579
 GameObject:
   m_ObjectHideFlags: 0
