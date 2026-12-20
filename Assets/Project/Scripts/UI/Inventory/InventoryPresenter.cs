@@ -1,6 +1,7 @@
 using PotionWright.Items;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace PotionWright.UI
 {
@@ -35,7 +36,7 @@ namespace PotionWright.UI
                 items.Add(MapToViewData(entry));
             }
 
-            _inventoryView.ShowItems(items);
+            _inventoryView.ShowItems(items.OrderBy(item => item.Name).ToList());
         }
 
         private InventoryItemViewData MapToViewData(InventoryEntry entry)
