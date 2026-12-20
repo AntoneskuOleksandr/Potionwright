@@ -46,23 +46,8 @@ namespace PotionWright.UI
                 Description = definition.Description,
                 Icon = definition.Icon,
                 Price = definition.BasePrice,
-                Attributes = FormatAttributes(definition)
+                Attributes = AttributeTextFormatter.FormatAttributes(definition)
             };
-        }
-
-        private string FormatAttributes(ItemDefinition definition)
-        {
-            if (definition is not IDefaultAttributeSource source)
-                return "None";
-
-            var attributes = new List<string>();
-
-            foreach (var attribute in source.DefaultAttributes)
-            {
-                attributes.Add($"{attribute.AttributeDefinition.DisplayName}: {attribute.Value}");
-            }
-
-            return attributes.Count > 0 ? string.Join(", ", attributes) : "None";
         }
 
         private void OnPurchaseRequested(ItemDefinition definition)
