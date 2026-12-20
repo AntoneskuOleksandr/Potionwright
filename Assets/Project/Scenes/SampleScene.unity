@@ -1879,6 +1879,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 561749e72b4275b4fbb9f248d4953585, type: 3}
   m_Name: 
   m_EditorClassIdentifier: PotionWright.Runtime::BrewingView
+  ingredientsContainer: {fileID: 1900000042}
+  ingredientPrefab: {fileID: 5878332177231682150, guid: 3e7a12df4cbcd54558066eecd7799fce, type: 3}
+  potionPreviewView: {fileID: 1110476361}
+  emptyState: {fileID: 1900000043}
+  feedbackText: {fileID: 1900000074}
+  clearButton: {fileID: 1900000026}
+  brewButton: {fileID: 1900000079}
 --- !u!1 &1900000010
 GameObject:
   m_ObjectHideFlags: 0

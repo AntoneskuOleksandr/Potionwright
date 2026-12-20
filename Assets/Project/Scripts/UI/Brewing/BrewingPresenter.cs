@@ -1,16 +1,151 @@
-using UnityEngine;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using PotionWright.Brewing;
+using PotionWright.Items;
 
-public class BrewingPresenter : MonoBehaviour
+namespace PotionWright.UI
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public class BrewingPresenter : IDisposable
     {
-        
-    }
+        private readonly Inventory _inventory;
+        private readonly BrewingService _brewingService;
+        private readonly IBrewingView _view;
 
-    // Update is called once per frame
-    void Update()
-    {
-        
+        private readonly List<ItemInstance> _selectedIngredients = new();
+
+        public BrewingPresenter(
+            Inventory inventory,
+            BrewingService brewingService,
+            IBrewingView view)
+        {
+            _inventory = inventory;
+            _brewingService = brewingService;
+            _view = view;
+        }
+
+        public void Initialize()
+        {
+            _view.OnIngredientRemoveRequested += RemoveIngredient;
+            _view.OnClearRequested += ClearSelection;
+            _inventory.OnChanged += OnInventoryChanged;
+
+            Refresh();
+        }
+
+        public void AddIngredient(ItemInstance item)
+        {
+            if (item?.Definition is not IngredientDefinition)
+                return;
+
+            if (GetSelectedQuantity(item) >= GetAvailableQuantity(item))
+            {
+                _view.ShowFeedback("Not enough ingredients!");
+                return;
+            }
+
+            _selectedIngredients.Add(item);
+
+            Refresh();
+        }
+
+        private void RemoveIngredient(ItemInstance item)
+        {
+            if (_selectedIngredients.Remove(item))
+                Refresh();
+        }
+
+        private void ClearSelection()
+        {
+            _selectedIngredients.Clear();
+
+            Refresh();
+        }
+
+        private int GetSelectedQuantity(ItemInstance item)
+        {
+            return _selectedIngredients.Count(
+                selected => ReferenceEquals(selected, item));
+        }
+
+        private int GetAvailableQuantity(ItemInstance item)
+        {
+            return _inventory.Entries
+                .FirstOrDefault(entry =>
+                    ReferenceEquals(entry.ItemInstance, item))
+                ?.Quantity ?? 0;
+        }
+
+        private void OnInventoryChanged()
+        {
+            for (int i = _selectedIngredients.Count - 1; i >= 0; i--)
+            {
+                var item = _selectedIngredients[i];
+
+                if (GetSelectedQuantity(item) > GetAvailableQuantity(item))
+                    _selectedIngredients.RemoveAt(i);
+            }
+
+            Refresh();
+        }
+
+        private void Refresh()
+        {
+            RenderSelectedIngredients();
+            RenderPreview();
+        }
+
+        private void RenderSelectedIngredients()
+        {
+            var ingredients = _selectedIngredients
+                .GroupBy(item => item)
+                .Select(group => new BrewingIngredientViewData
+                {
+                    Item = group.Key,
+                    Name = group.Key.Definition.DisplayName,
+                    Icon = group.Key.Definition.Icon,
+                    Quantity = group.Count()
+                })
+                .ToList();
+
+            _view.ShowSelectedIngredients(ingredients);
+        }
+
+        private void RenderPreview()
+        {
+            if (_selectedIngredients.Count == 0)
+            {
+                _view.ClearPreview();
+                _view.ShowFeedback("Select ingredients");
+                return;
+            }
+
+            var preview = _brewingService.GetPreview(
+                _selectedIngredients);
+
+            if (preview == null)
+            {
+                _view.ClearPreview();
+                _view.ShowFeedback("No matching recipe");
+                return;
+            }
+
+            _view.ShowPreview(new PotionPreviewViewData
+            {
+                Name = preview.Definition.DisplayName,
+                Icon = preview.Definition.Icon,
+                Attributes = AttributeTextFormatter.FormatAttributes(
+                    preview.AttributeValues)
+            });
+
+            _view.ShowFeedback("Recipe matched!");
+        }
+
+        public void Dispose()
+        {
+            _view.OnIngredientRemoveRequested -= RemoveIngredient;
+            _view.OnClearRequested -= ClearSelection;
+            _inventory.OnChanged -= OnInventoryChanged;
+        }
     }
 }
