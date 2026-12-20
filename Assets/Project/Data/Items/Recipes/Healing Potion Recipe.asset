@@ -15,6 +15,8 @@ MonoBehaviour:
   displayName: Healing Potion Recipe
   description: 
   icon: {fileID: 0}
-  basePrice: 0
-  isStackable: 0
-  ingredients: []
+  ingredients:
+  - ingredient: {fileID: 11400000, guid: 6182b684463d0154bb115ffca6d92ea0, type: 2}
+    quantity: 2
+  - ingredient: {fileID: 11400000, guid: cb8169cd9f2e4c8499f0b70f993821b1, type: 2}
+    quantity: 1
