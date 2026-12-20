@@ -72,9 +72,13 @@ public class Inventory
 
     public int GetQuantity(ItemInstance itemInstance)
     {
-        return entries
-            .Where(entry => _itemComparer.AreEquivalent(entry.ItemInstance, itemInstance))
-            .Sum(entry => entry.Quantity);
+        foreach (var entry in entries)
+        {
+            if (ReferenceEquals(entry.ItemInstance, itemInstance))
+                return entry.Quantity;
+        }
+
+        return 0;
     }
 
     public int GetQuantity(ItemDefinition definition)
