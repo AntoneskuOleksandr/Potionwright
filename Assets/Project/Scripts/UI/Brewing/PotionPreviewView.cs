@@ -1,6 +1,5 @@
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace PotionWright.UI
 {
@@ -8,15 +7,14 @@ namespace PotionWright.UI
     {
         [SerializeField] private TMP_Text nameText;
         [SerializeField] private TMP_Text attributesText;
-        [SerializeField] private Image icon;
-        [SerializeField] private TMP_Text iconFallback;
+        [SerializeField] private ItemIconView itemIconView;
 
         public void Bind(PotionPreviewViewData data)
         {
             nameText.text = data.Name;
             attributesText.text = $"Attributes: {data.Attributes}";
 
-            SetIcon(data.Icon);
+            itemIconView.Bind(data.Icon);
         }
 
         public void Clear()
@@ -24,19 +22,7 @@ namespace PotionWright.UI
             nameText.text = "No matching potion";
             attributesText.text = "Attributes: —";
 
-            SetIcon(null);
-        }
-
-        private void SetIcon(Sprite sprite)
-        {
-            bool hasIcon = sprite != null;
-
-            icon.sprite = sprite;
-            icon.color = hasIcon
-                ? Color.white
-                : new Color32(57, 75, 58, 255);
-
-            iconFallback.gameObject.SetActive(!hasIcon);
+            itemIconView.Bind(null);
         }
     }
 }

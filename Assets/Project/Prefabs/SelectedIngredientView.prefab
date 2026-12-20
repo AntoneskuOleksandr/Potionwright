@@ -117,8 +117,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: PotionWright.Runtime::PotionWright.UI.SelectedIngredientView
   nameText: {fileID: 1900000100}
   quantityText: {fileID: 1900000108}
-  icon: {fileID: 1900000092}
-  iconFallback: {fileID: 1900000096}
+  itemIconView: {fileID: 2900000002}
   removeButton: {fileID: 1900000113}
 --- !u!1 &1900000089
 GameObject:
@@ -131,6 +130,7 @@ GameObject:
   - component: {fileID: 1900000090}
   - component: {fileID: 1900000091}
   - component: {fileID: 1900000092}
+  - component: {fileID: 2900000002}
   m_Layer: 5
   m_Name: IngredientIcon
   m_TagString: Untagged
@@ -196,6 +196,21 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &2900000002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1900000089}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7b5cf4c49582bd6fa4a3f37d643a4a4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PotionWright.Runtime::PotionWright.UI.ItemIconView
+  icon: {fileID: 1900000092}
+  iconFallback: {fileID: 1900000096}
+  palette: {fileID: 11400000, guid: d2890598135b10fb4ad7146742368d6d, type: 2}
 --- !u!1 &1900000093
 GameObject:
   m_ObjectHideFlags: 0

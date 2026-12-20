@@ -443,6 +443,7 @@ GameObject:
   - component: {fileID: 736948795}
   - component: {fileID: 736948797}
   - component: {fileID: 736948796}
+  - component: {fileID: 2900000000}
   m_Layer: 5
   m_Name: ItemIcon
   m_TagString: Untagged
@@ -508,6 +509,21 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &2900000000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 736948794}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7b5cf4c49582bd6fa4a3f37d643a4a4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PotionWright.Runtime::PotionWright.UI.ItemIconView
+  icon: {fileID: 736948796}
+  iconFallback: {fileID: 18000103}
+  palette: {fileID: 11400000, guid: d2890598135b10fb4ad7146742368d6d, type: 2}
 --- !u!1 &865577358
 GameObject:
   m_ObjectHideFlags: 0
@@ -594,8 +610,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: PotionWright.Runtime::PotionWright.UI.ShopItemView
   itemNameText: {fileID: 973826894}
   itemDescriptionText: {fileID: 1476926838}
-  itemIcon: {fileID: 736948796}
-  itemIconFallback: {fileID: 18000103}
+  itemIconView: {fileID: 2900000000}
   buyButton: {fileID: 85104580}
   itemPriceText: {fileID: 1732289591}
   itemAttributesText: {fileID: 1236610825}

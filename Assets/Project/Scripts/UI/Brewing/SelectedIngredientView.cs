@@ -10,8 +10,7 @@ namespace PotionWright.UI
     {
         [SerializeField] private TMP_Text nameText;
         [SerializeField] private TMP_Text quantityText;
-        [SerializeField] private Image icon;
-        [SerializeField] private TMP_Text iconFallback;
+        [SerializeField] private ItemIconView itemIconView;
         [SerializeField] private Button removeButton;
 
         public event Action<ItemInstance> OnRemoveRequested;
@@ -30,18 +29,7 @@ namespace PotionWright.UI
             nameText.text = data.Name;
             quantityText.text = data.Quantity.ToString();
 
-            bool hasIcon = data.Icon != null;
-
-            icon.sprite = data.Icon;
-            icon.color = hasIcon
-                ? Color.white
-                : (Color)new Color32(57, 75, 58, 255);
-
-            iconFallback.text = string.IsNullOrEmpty(data.Name)
-                ? "?"
-                : data.Name.Substring(0, 1).ToUpperInvariant();
-
-            iconFallback.gameObject.SetActive(!hasIcon);
+            itemIconView.Bind(data.Icon, data.Name);
 
             removeButton.interactable = true;
         }
