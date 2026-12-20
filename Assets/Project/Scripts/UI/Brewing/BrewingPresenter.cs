@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using PotionWright.Brewing;
 using PotionWright.Items;
 
@@ -38,7 +37,7 @@ namespace PotionWright.UI
             if (item?.Definition is not IngredientDefinition)
                 return;
 
-            if (GetSelectedQuantity(item) >= GetAvailableQuantity(item))
+            if (GetSelectedQuantity(item) >= _inventory.GetStackQuantity(item))
             {
                 _view.ShowFeedback("Not enough ingredients!");
                 return;
@@ -90,15 +89,15 @@ namespace PotionWright.UI
 
         private int GetSelectedQuantity(ItemInstance item)
         {
-            return _selectedIngredients.Count(selected => ReferenceEquals(selected, item));
-        }
+            int quantity = 0;
 
-        private int GetAvailableQuantity(ItemInstance item)
-        {
-            return _inventory.Entries
-                .FirstOrDefault(entry =>
-                    ReferenceEquals(entry.ItemInstance, item))
-                ?.Quantity ?? 0;
+            foreach (var selected in _selectedIngredients)
+            {
+                if (ReferenceEquals(selected, item))
+                    quantity++;
+            }
+
+            return quantity;
         }
 
         private void OnInventoryChanged()
@@ -110,7 +109,7 @@ namespace PotionWright.UI
             {
                 var item = _selectedIngredients[i];
 
-                if (GetSelectedQuantity(item) > GetAvailableQuantity(item))
+                if (GetSelectedQuantity(item) > _inventory.GetStackQuantity(item))
                     _selectedIngredients.RemoveAt(i);
             }
 
@@ -125,16 +124,23 @@ namespace PotionWright.UI
 
         private void RenderSelectedIngredients()
         {
-            List<BrewingIngredientViewData> ingredients = _selectedIngredients
-                .GroupBy(item => item)
-                .Select(group => new BrewingIngredientViewData
+            List<BrewingIngredientViewData> ingredients = new List<BrewingIngredientViewData>();
+
+            foreach (var entry in _inventory.Entries)
+            {
+                int quantity = GetSelectedQuantity(entry.ItemInstance);
+
+                if (quantity == 0)
+                    continue;
+
+                ingredients.Add(new BrewingIngredientViewData
                 {
-                    Item = group.Key,
-                    Name = group.Key.Definition.DisplayName,
-                    Icon = group.Key.Definition.Icon,
-                    Quantity = group.Count()
-                })
-                .ToList();
+                    Item = entry.ItemInstance,
+                    Name = entry.ItemInstance.Definition.DisplayName,
+                    Icon = entry.ItemInstance.Definition.Icon,
+                    Quantity = quantity
+                });
+            }
 
             _view.ShowSelectedIngredients(ingredients);
         }
