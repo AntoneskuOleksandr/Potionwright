@@ -41,28 +41,26 @@ public class Inventory
 
     public bool TryRemoveItems(IReadOnlyDictionary<ItemInstance, int> items)
     {
+        if (items == null || items.Count == 0)
+            return false;
+
         foreach (var pair in items)
         {
-            if (pair.Value <= 0 ||
-                GetStackQuantity(pair.Key) < pair.Value)
+            if (pair.Value <= 0 || GetStackQuantity(pair.Key) < pair.Value)
                 return false;
         }
 
         foreach (var pair in items)
         {
-            InventoryEntry entry = entries.Find(
-                entry => ReferenceEquals(entry.ItemInstance, pair.Key));
+            int index = entries.FindIndex(entry =>
+                ReferenceEquals(entry.ItemInstance, pair.Key));
+
+            InventoryEntry entry = entries[index];
 
             if (entry.Quantity == pair.Value)
-            {
-                entries.Remove(entry);
-            }
+                entries.RemoveAt(index);
             else
-            {
-                entries[entries.IndexOf(entry)] =
-                    new InventoryEntry(entry.ItemInstance,
-                        entry.Quantity - pair.Value);
-            }
+                entries[index] = new InventoryEntry(entry.ItemInstance, entry.Quantity - pair.Value);
         }
 
         OnChanged?.Invoke();
