@@ -1,16 +1,19 @@
-using UnityEngine;
+using System;
+using System.Collections.Generic;
+using PotionWright.Items;
 
-public class IBrewingView : MonoBehaviour
+namespace PotionWright.UI
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public interface IBrewingView
     {
-        
-    }
+        event Action<ItemInstance> OnIngredientRemoveRequested;
+        event Action OnClearRequested;
+        event Action OnBrewRequested;
 
-    // Update is called once per frame
-    void Update()
-    {
-        
+        void ShowSelectedIngredients(IReadOnlyList<BrewingIngredientViewData> ingredients);
+
+        void ShowPreview(PotionPreviewViewData preview);
+        void ClearPreview();
+        void ShowFeedback(string message);
     }
 }
