@@ -13,17 +13,22 @@ namespace PotionWright.Brewing
 
         public ItemInstance GetPreview(IReadOnlyList<ItemInstance> selectedItems)
         {
-            Dictionary<IngredientDefinition, int> ingredients;
+            Dictionary<IngredientDefinition, int> ingredients = new Dictionary<IngredientDefinition, int>();
 
-            foreach(var item in selectedItems)
+            foreach (var item in selectedItems)
             {
-                if(item.Definition is IngredientDefinition)
-                {
-                    ingredients.Add(item.Definition, 1);
-                }
+                if (item?.Definition is not IngredientDefinition ingredient)
+                    return null;
+
+                if (ingredients.TryGetValue(ingredient, out int quantity))
+                    ingredients[ingredient] = quantity + 1;
+                else
+                    ingredients.Add(ingredient, 1);
             }
 
-            _recipeMatcher.FindMatch(ingredients);
+            RecipeDefinition recipe = _recipeMatcher.FindMatch(ingredients);
+
+
 
             return null;
         }
