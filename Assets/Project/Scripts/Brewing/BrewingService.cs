@@ -35,11 +35,14 @@ namespace PotionWright.Brewing
 
             RecipeDefinition recipe = _recipeMatcher.FindMatch(ingredients);
 
-            _potionAttributeCalculator.CalculateAttributes(selectedItems);
+            if (recipe == null)
+                return null;
 
-            _itemInstanceFactory.CreateItemInstance(recipe.PotionDefinition);
+            IReadOnlyList<AttributeValue> attributes = _potionAttributeCalculator.CalculateAttributes(selectedItems);
 
-            return null;
+            ItemInstance item = _itemInstanceFactory.CreateItemInstance(recipe.PotionDefinition, attributes);
+
+            return item;
         }
     }
 }
