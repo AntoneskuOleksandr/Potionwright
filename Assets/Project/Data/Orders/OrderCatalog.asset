@@ -12,4 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 81a2c7665929f144cb74def2c410e1f7, type: 3}
   m_Name: OrderCatalog
   m_EditorClassIdentifier: PotionWright.Runtime::PotionWright.Orders.OrderCatalog
-  orders: []
+  orders:
+  - {fileID: 11400000, guid: e37f3ef95d681444aa00e0d365714827, type: 2}
+  - {fileID: 11400000, guid: d5a18e9b976d78f47aa727923c2e58a7, type: 2}
+  - {fileID: 11400000, guid: c2db5ad4d29f3c840bba171f56fde468, type: 2}
+  - {fileID: 11400000, guid: 1e4d501ca61984b4b967fce4109d1237, type: 2}
+  - {fileID: 11400000, guid: 8efc1455320844b45adf06d822a0de5b, type: 2}
