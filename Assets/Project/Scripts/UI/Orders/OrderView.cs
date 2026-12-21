@@ -1,6 +1,4 @@
-using PotionWright.Items;
 using System;
-using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
@@ -26,11 +24,6 @@ namespace PotionWright.UI
 
         public void ShowOrder(OrderViewData data)
         {
-        }
-
-        private void HandleSkipRequested()
-        {
-            OnSkipRequested?.Invoke();
         }
 
         public void ShowDeliveryResult(bool success)
