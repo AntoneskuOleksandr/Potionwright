@@ -18,8 +18,20 @@ namespace PotionWright.UI
 
         private void Awake()
         {
+            if (orderNameText == null)
+                throw new NullReferenceException("orderNameText is not assigned in the inspector.");
+            if (requiredItemNameText == null)
+                throw new NullReferenceException("requiredItemNameText is not assigned in the inspector.");
+            if (requiredItemIconView == null)
+                throw new NullReferenceException("requiredItemIconView is not assigned in the inspector.");
+            if (skipButton == null)
+                throw new NullReferenceException("skipButton is not assigned in the inspector.");
+            if (rewardText == null)
+                throw new NullReferenceException("rewardText is not assigned in the inspector.");
             if (feedbackText == null)
                 throw new NullReferenceException("feedbackText is not assigned in the inspector.");
+
+            skipButton.onClick.AddListener(HandleSkipRequested);
         }
 
         public void ShowOrder(OrderViewData data)
@@ -27,7 +39,6 @@ namespace PotionWright.UI
             orderNameText.text = data.OrderName;
             requiredItemNameText.text = data.RequiredItemName;
             requiredItemIconView.Bind(data.RequiredItemIcon, data.RequiredItemName);
-            skipButton.onClick.AddListener(HandleSkipRequested);
             rewardText.text = data.Reward.ToString();
         }
 
