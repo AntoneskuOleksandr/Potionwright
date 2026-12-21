@@ -14,7 +14,7 @@ namespace PotionWright.UI
             nameText.text = data.Name;
             attributesText.text = $"Attributes: {data.Attributes}";
 
-            itemIconView.Bind(data.Icon);
+            itemIconView.Bind(data.Icon, data.Name);
         }
 
         public void Clear()

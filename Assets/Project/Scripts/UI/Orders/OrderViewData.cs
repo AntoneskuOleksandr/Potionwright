@@ -1,4 +1,3 @@
-using PotionWright.Items;
 using UnityEngine;
 
 namespace PotionWright.UI
