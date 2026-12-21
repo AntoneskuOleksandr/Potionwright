@@ -15,7 +15,7 @@ namespace PotionWright.UI
         private void Awake()
         {
             if (orderPrefab == null)
-                throw new NullReferenceException("itemPrefab is not assigned in the inspector.");
+                throw new NullReferenceException("orderPrefab is not assigned in the inspector.");
             if (orderContainer == null)
                 throw new NullReferenceException("orderContainer is not assigned in the inspector.");
             if (feedbackText == null)
