@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: Strength for the Journey
   m_EditorClassIdentifier: PotionWright.Runtime::PotionWright.Orders.OrderDefinition
   displayName: Strength for the Journey
-  description: 
-  icon: {fileID: 0}
+  description: "I have a long road ahead. A vitality elixir would keep me going."
+  icon: {fileID: 21300000, guid: c8229ac47a314d2a9a546aa9c9899f31, type: 3}
   requiredPotion: {fileID: 11400000, guid: a30f60817ecf60e488cd5dbf7437a948, type: 2}
   reward: 70
+  customerName: Darian

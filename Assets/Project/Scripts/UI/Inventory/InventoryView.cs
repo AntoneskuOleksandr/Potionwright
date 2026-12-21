@@ -13,19 +13,22 @@ namespace PotionWright.UI
         [SerializeField] private GameObject _emptyState;
 
         public event Action<ItemInstance> OnIngredientAddRequested;
-        public event Action<ItemInstance> OnItemDeliveryRequested;
+        public event Action<ItemInstance> OnPotionSelected;
 
         public void ShowItems(IReadOnlyList<InventoryItemViewData> items)
         {
             foreach (Transform child in _itemsContainer)
+            {
+                child.gameObject.SetActive(false);
                 Destroy(child.gameObject);
+            }
 
             foreach (var item in items)
             {
                 var itemView = Instantiate(_itemPrefab, _itemsContainer);
                 itemView.Bind(item);
                 itemView.OnIngredientAddRequested += HandleIngredientAddRequested;
-                itemView.OnItemDeliveryRequested += HandleItemDeliveryRequested;
+                itemView.OnPotionSelected += HandlePotionSelected;
             }
 
             _emptyState.SetActive(items.Count == 0);
@@ -36,9 +39,9 @@ namespace PotionWright.UI
             OnIngredientAddRequested?.Invoke(item);
         }
 
-        private void HandleItemDeliveryRequested(ItemInstance item)
+        private void HandlePotionSelected(ItemInstance item)
         {
-            OnItemDeliveryRequested?.Invoke(item);
+            OnPotionSelected?.Invoke(item);
         }
     }
 }

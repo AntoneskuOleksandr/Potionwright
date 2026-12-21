@@ -107,7 +107,7 @@ namespace PotionWright.Bootstrap
             _recipeGuidePresenter.Initialize();
 
             inventoryView.OnIngredientAddRequested += _brewingPresenter.AddIngredient;
-            inventoryView.OnItemDeliveryRequested += _orderPresenter.DeliverPotion;
+            inventoryView.OnPotionSelected += _orderPresenter.SelectPotion;
         }
 
         private void OnDestroy()
@@ -125,7 +125,7 @@ namespace PotionWright.Bootstrap
 
             if(_orderPresenter != null)
             {
-                inventoryView.OnItemDeliveryRequested -= _orderPresenter.DeliverPotion;
+                inventoryView.OnPotionSelected -= _orderPresenter.SelectPotion;
                 _orderPresenter.Dispose();
             }
         }

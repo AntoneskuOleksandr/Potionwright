@@ -12,7 +12,7 @@ namespace PotionWright.UI
         public void Bind(PotionPreviewViewData data)
         {
             nameText.text = data.Name;
-            attributesText.text = $"Attributes: {data.Attributes}";
+            attributesText.text = data.Attributes;
 
             itemIconView.Bind(data.Icon, data.Name);
         }
@@ -20,7 +20,7 @@ namespace PotionWright.UI
         public void Clear()
         {
             nameText.text = "No matching potion";
-            attributesText.text = "Attributes: —";
+            attributesText.text = "Select a recipe combination";
 
             itemIconView.Bind(null);
         }

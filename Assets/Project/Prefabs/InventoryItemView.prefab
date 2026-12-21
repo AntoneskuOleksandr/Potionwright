@@ -43,7 +43,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 476, y: 108}
+  m_SizeDelta: {x: 464, y: 116}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &18201003
 CanvasRenderer:
@@ -66,7 +66,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.16078432, g: 0.20784314, b: 0.17254902, a: 1}
+  m_Color: {r: 0.135, g: 0.218, b: 0.213, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -96,10 +96,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.LayoutElement
   m_IgnoreLayout: 0
-  m_MinWidth: 476
-  m_MinHeight: 108
-  m_PreferredWidth: 476
-  m_PreferredHeight: 108
+  m_MinWidth: 464
+  m_MinHeight: 116
+  m_PreferredWidth: 464
+  m_PreferredHeight: 116
   m_FlexibleWidth: 0
   m_FlexibleHeight: 0
   m_LayoutPriority: 1
@@ -122,7 +122,7 @@ MonoBehaviour:
   itemIconView: {fileID: 2900000001}
   itemAttributesText: {fileID: 18201404}
   addIngredientButton: {fileID: 1900000004}
-  deliverItemButton: {fileID: 3002000005}
+  selectPotionButton: {fileID: 3002000005}
 --- !u!1 &18201101
 GameObject:
   m_ObjectHideFlags: 0
@@ -159,7 +159,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 12, y: -19}
+  m_AnchoredPosition: {x: 12, y: -22}
   m_SizeDelta: {x: 70, y: 70}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &18201103
@@ -289,8 +289,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4288531638
-  m_fontColor: {r: 0.7137255, g: 0.8, b: 0.6156863, a: 1}
+    rgba: 4292472565
+  m_fontColor: {r: 0.96, g: 0.935, b: 0.85, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -386,8 +386,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 94, y: -12}
-  m_SizeDelta: {x: 224, y: 32}
+  m_AnchoredPosition: {x: 94, y: -10}
+  m_SizeDelta: {x: 258, y: 32}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &18201303
 CanvasRenderer:
@@ -426,8 +426,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4291946737
-  m_fontColor: {r: 0.94509804, g: 0.9098039, b: 0.81960785, a: 1}
+    rgba: 4292472565
+  m_fontColor: {r: 0.96, g: 0.935, b: 0.85, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -461,9 +461,9 @@ MonoBehaviour:
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 0
+  m_TextWrappingMode: 1
   m_wordWrappingRatios: 0.4
-  m_overflowMode: 3
+  m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
@@ -524,7 +524,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 94, y: -48}
-  m_SizeDelta: {x: 224, y: 46}
+  m_SizeDelta: {x: 258, y: 56}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &18201403
 CanvasRenderer:
@@ -563,8 +563,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4287549874
-  m_fontColor: {r: 0.69803923, g: 0.81960785, b: 0.5568628, a: 1}
+    rgba: 4290955696
+  m_fontColor: {r: 0.69, g: 0.79, b: 0.76, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -600,7 +600,7 @@ MonoBehaviour:
   m_charWidthMaxAdj: 0
   m_TextWrappingMode: 1
   m_wordWrappingRatios: 0.4
-  m_overflowMode: 3
+  m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
@@ -661,8 +661,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 326, y: -28}
-  m_SizeDelta: {x: 48, y: 52}
+  m_AnchoredPosition: {x: 366, y: -10}
+  m_SizeDelta: {x: 84, y: 29}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &18201503
 CanvasRenderer:
@@ -685,7 +685,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.22352941, g: 0.29411766, b: 0.22745098, a: 1}
+  m_Color: {r: 0.065, g: 0.117, b: 0.12, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -737,7 +737,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 48, y: 52}
+  m_SizeDelta: {x: 84, y: 29}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &18201603
 CanvasRenderer:
@@ -776,8 +776,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4286039273
-  m_fontColor: {r: 0.9137255, g: 0.76862746, b: 0.46666667, a: 1}
+    rgba: 4285444308
+  m_fontColor: {r: 0.83, g: 0.69, b: 0.43, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -794,8 +794,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 19
-  m_fontSizeBase: 19
+  m_fontSize: 18
+  m_fontSizeBase: 18
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -875,8 +875,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 382, y: -28}
-  m_SizeDelta: {x: 82, y: 52}
+  m_AnchoredPosition: {x: 366, y: -45}
+  m_SizeDelta: {x: 84, y: 54}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &1900000002
 CanvasRenderer:
@@ -937,11 +937,11 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 0.32156864, g: 0.4627451, b: 0.27450982, a: 1}
-    m_HighlightedColor: {r: 0.3882353, g: 0.5372549, b: 0.34117648, a: 1}
-    m_PressedColor: {r: 0.2509804, g: 0.35686275, b: 0.21568628, a: 1}
-    m_SelectedColor: {r: 0.3882353, g: 0.5372549, b: 0.34117648, a: 1}
-    m_DisabledColor: {r: 0.28235295, g: 0.3019608, b: 0.2784314, a: 1}
+    m_NormalColor: {r: 0.17, g: 0.43, b: 0.38, a: 1}
+    m_HighlightedColor: {r: 0.24, g: 0.54, b: 0.47, a: 1}
+    m_PressedColor: {r: 0.12, g: 0.34, b: 0.3, a: 1}
+    m_SelectedColor: {r: 0.24, g: 0.54, b: 0.47, a: 1}
+    m_DisabledColor: {r: 0.17, g: 0.23, b: 0.23, a: 1}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
@@ -1025,7 +1025,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Add
+  m_text: "Add"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -1034,8 +1034,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4291946737
-  m_fontColor: {r: 0.94509804, g: 0.9098039, b: 0.81960785, a: 1}
+    rgba: 4292472565
+  m_fontColor: {r: 0.96, g: 0.935, b: 0.85, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1052,8 +1052,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 16
-  m_fontSizeBase: 16
+  m_fontSize: 18
+  m_fontSizeBase: 18
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -1110,7 +1110,7 @@ GameObject:
   - component: {fileID: 3002000004}
   - component: {fileID: 3002000005}
   m_Layer: 5
-  m_Name: DeliverItemButton
+  m_Name: SelectPotionButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1133,8 +1133,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 382, y: -28}
-  m_SizeDelta: {x: 82, y: 52}
+  m_AnchoredPosition: {x: 366, y: -45}
+  m_SizeDelta: {x: 84, y: 54}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &3002000003
 CanvasRenderer:
@@ -1195,11 +1195,11 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 0.44, g: 0.37, b: 0.19, a: 1}
-    m_HighlightedColor: {r: 0.54, g: 0.46, b: 0.25, a: 1}
-    m_PressedColor: {r: 0.34, g: 0.28, b: 0.14, a: 1}
-    m_SelectedColor: {r: 0.54, g: 0.46, b: 0.25, a: 1}
-    m_DisabledColor: {r: 0.28235295, g: 0.3019608, b: 0.2784314, a: 1}
+    m_NormalColor: {r: 0.48, g: 0.35, b: 0.17, a: 1}
+    m_HighlightedColor: {r: 0.61, g: 0.46, b: 0.24, a: 1}
+    m_PressedColor: {r: 0.36, g: 0.25, b: 0.12, a: 1}
+    m_SelectedColor: {r: 0.61, g: 0.46, b: 0.24, a: 1}
+    m_DisabledColor: {r: 0.17, g: 0.23, b: 0.23, a: 1}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
@@ -1283,7 +1283,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Deliver"
+  m_text: "Select"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -1292,8 +1292,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4291946737
-  m_fontColor: {r: 0.94509804, g: 0.9098039, b: 0.81960785, a: 1}
+    rgba: 4292472565
+  m_fontColor: {r: 0.96, g: 0.935, b: 0.85, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1310,8 +1310,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 16
-  m_fontSizeBase: 16
+  m_fontSize: 17
+  m_fontSizeBase: 17
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
