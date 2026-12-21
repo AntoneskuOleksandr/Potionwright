@@ -13,8 +13,10 @@ namespace PotionWright.UI
         [SerializeField] private ItemIconView itemIconView;
         [SerializeField] private TMP_Text itemAttributesText;
         [SerializeField] private Button addIngredientButton;
+        [SerializeField] private Button deliverItemButton;
 
         public event Action<ItemInstance> OnIngredientAddRequested;
+        public event Action<ItemInstance> OnItemDeliveryRequested;
 
         private ItemInstance _item;
 
@@ -30,8 +32,11 @@ namespace PotionWright.UI
                 throw new NullReferenceException("itemAttributesText is not assigned in the inspector.");
             if (addIngredientButton == null)
                 throw new NullReferenceException("addIngredientButton is not assigned in the inspector.");
+            if (deliverItemButton == null)
+                throw new NullReferenceException("deliverItemButton is not assigned in the inspector.");
 
             addIngredientButton.onClick.AddListener(HandleIngredientAddRequested);
+            deliverItemButton.onClick.AddListener(HandleItemDeliveryRequested);
         }
 
         public void Bind(InventoryItemViewData data)
@@ -63,9 +68,15 @@ namespace PotionWright.UI
             OnIngredientAddRequested?.Invoke(_item);
         }
 
+        private void HandleItemDeliveryRequested()
+        {
+            OnItemDeliveryRequested?.Invoke(_item);
+        }
+
         private void OnDestroy()
         {
             addIngredientButton.onClick.RemoveListener(HandleIngredientAddRequested);
+            deliverItemButton.onClick.RemoveListener(HandleItemDeliveryRequested);
         }
     }
 }
