@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e1eeee968949ba499c8f0d7ce98e2e8, type: 3}
+  m_Name: Embercap
+  m_EditorClassIdentifier: PotionWright.Runtime::PotionWright.Items.IngredientDefinition
+  displayName: Embercap
+  description: "A warm glowing mushroom used in protective brews."
+  icon: {fileID: 21300000, guid: e5c4be4e902940f58ac7c442cf3775e4, type: 3}
+  basePrice: 13
+  isStackable: 1
+  attributes:
+  - attributeDefinition: {fileID: 11400000, guid: b16eb1a1417b49fa9cafa9b9ceee3fa3, type: 2}
+    value: 30
+  - attributeDefinition: {fileID: 11400000, guid: 3a8de03090d34d04a9ddcd5fa8a4d66e, type: 2}
+    value: 20
+  - attributeDefinition: {fileID: 11400000, guid: 22c5ff344fea6f34c857fb269bf71d30, type: 2}
+    value: 5
