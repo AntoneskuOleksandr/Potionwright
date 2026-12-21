@@ -1,7 +1,6 @@
 using PotionWright.Economy;
 using PotionWright.Items;
 using System;
-using UnityEngine;
 
 namespace PotionWright.Orders
 {
@@ -23,7 +22,16 @@ namespace PotionWright.Orders
 
         public void GenerateOrder()
         {
-            // random order
+            if (_orderCatalog == null || _orderCatalog.Orders.Count == 0)
+                throw new NullReferenceException();
+
+            int index = UnityEngine.Random.Range(0, _orderCatalog.Orders.Count);
+
+            if (_orderCatalog.Orders[index] == null)
+                throw new NullReferenceException();
+
+            CurrentOrder = _orderCatalog.Orders[index];
+            OnOrderChanged?.Invoke(CurrentOrder);
         }
 
         public void SkipOrder()
