@@ -38,7 +38,10 @@ namespace PotionWright.UI
         private void RenderIngredients(RecipeGuideItemViewData data)
         {
             foreach (Transform child in ingredientsContainer)
+            {
+                child.gameObject.SetActive(false);
                 Destroy(child.gameObject);
+            }
 
             for (int i = 0; i < data.Ingredients.Count; i++)
             {

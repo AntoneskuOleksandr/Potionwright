@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: ItemIconPalette
   m_EditorClassIdentifier: PotionWright.Runtime::PotionWright.UI.ItemIconPalette
   iconColor: {r: 1, g: 1, b: 1, a: 1}
-  fallbackColor: {r: 0.22352941, g: 0.29411766, b: 0.22745098, a: 1}
+  fallbackColor: {r: 0.18, g: 0.29, b: 0.285, a: 1}

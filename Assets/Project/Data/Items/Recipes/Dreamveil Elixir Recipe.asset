@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aec6a64cbc4df104aac5f1eef6cf2511, type: 3}
+  m_Name: Dreamveil Elixir Recipe
+  m_EditorClassIdentifier: PotionWright.Runtime::PotionWright.Items.RecipeDefinition
+  displayName: Dreamveil Elixir Recipe
+  description: "Brew Dreamveil Elixir."
+  icon: {fileID: 0}
+  recipeIngredients:
+  - ingredient: {fileID: 11400000, guid: cb8169cd9f2e4c8499f0b70f993821b1, type: 2}
+    quantity: 1
+  - ingredient: {fileID: 11400000, guid: 1ad088d236cb432e937e60e1aec8299a, type: 2}
+    quantity: 1
+  - ingredient: {fileID: 11400000, guid: 40b139d12e4122647a48b06b4f41c678, type: 2}
+    quantity: 1
+  potionDefinition: {fileID: 11400000, guid: c43096aa38804608ba22a1dd4b9abbb3, type: 2}

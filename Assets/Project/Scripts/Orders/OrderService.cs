@@ -29,15 +29,24 @@ namespace PotionWright.Orders
             if (_orderCatalog.Orders.Count == 0)
                 throw new InvalidOperationException("Order catalog is empty.");
 
-            int index = UnityEngine.Random.Range(0, _orderCatalog.Orders.Count);
+            var alternatives = new List<OrderDefinition>();
 
-            OrderDefinition newOrder = _orderCatalog.Orders[index];
+            foreach (var order in _orderCatalog.Orders)
+            {
+                if (order == null || order.RequiredPotion == null)
+                    throw new InvalidOperationException("Order definition or required potion is missing.");
 
-            if (newOrder == null)
-                throw new InvalidOperationException("Order definition is missing.");
+                if (CurrentOrder == null || order.RequiredPotion != CurrentOrder.RequiredPotion)
+                    alternatives.Add(order);
+            }
 
-            if(newOrder.RequiredPotion == null)
-                throw new InvalidOperationException("Order RequiredPotion definition is missing.");
+            // If all orders request the same potion, keep the catalog playable.
+            var candidates = alternatives.Count > 0
+                ? (IReadOnlyList<OrderDefinition>)alternatives
+                : _orderCatalog.Orders;
+
+            int index = UnityEngine.Random.Range(0, candidates.Count);
+            OrderDefinition newOrder = candidates[index];
 
             CurrentOrder = newOrder;
             OnOrderChanged?.Invoke(CurrentOrder);

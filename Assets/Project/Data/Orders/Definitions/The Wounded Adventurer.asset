@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: The Wounded Adventurer
   m_EditorClassIdentifier: PotionWright.Runtime::PotionWright.Orders.OrderDefinition
   displayName: The Wounded Adventurer
-  description: 
-  icon: {fileID: 0}
+  description: "A rough expedition left me sore. I need a healing potion."
+  icon: {fileID: 21300000, guid: 7199e60c3a244d7eb40b09e0139c1b01, type: 3}
   requiredPotion: {fileID: 11400000, guid: 69bc37825e1a0694eba58c49f1930009, type: 2}
   reward: 60
+  customerName: Vera

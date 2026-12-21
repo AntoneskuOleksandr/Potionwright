@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Minor Healing Potion
   m_EditorClassIdentifier: PotionWright.Runtime::PotionWright.Items.PotionDefinition
   displayName: Minor Healing Potion
-  description: 
+  description: "A gentle sunberry remedy for minor aches."
   icon: {fileID: 21300000, guid: 582a69c01dea6b0c1e9f25984ce45a44, type: 3}
   basePrice: 0
   isStackable: 1

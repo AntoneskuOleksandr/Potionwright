@@ -36,7 +36,10 @@ namespace PotionWright.UI
         public void ShowItems(IReadOnlyList<RecipeGuideItemViewData> items)
         {
             foreach (Transform child in itemsContainer)
+            {
+                child.gameObject.SetActive(false);
                 Destroy(child.gameObject);
+            }
 
             foreach (var item in items)
             {

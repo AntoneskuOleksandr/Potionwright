@@ -22,3 +22,5 @@ MonoBehaviour:
     value: 0
   - attributeDefinition: {fileID: 11400000, guid: 22c5ff344fea6f34c857fb269bf71d30, type: 2}
     value: 50
+  - attributeDefinition: {fileID: 11400000, guid: f0516c5810914b7894b6d0283cf1d47b, type: 2}
+    value: 5

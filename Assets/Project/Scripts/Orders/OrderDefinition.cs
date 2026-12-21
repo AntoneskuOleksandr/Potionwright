@@ -10,6 +10,9 @@ namespace PotionWright.Orders
         [SerializeField] private PotionDefinition requiredPotion;
         [SerializeField, Min(0)] private int reward;
 
+        [SerializeField] private string customerName;
+
+        public string CustomerName => customerName;
         public PotionDefinition RequiredPotion => requiredPotion;
         public int Reward => reward;
     }

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Purification Potion
   m_EditorClassIdentifier: PotionWright.Runtime::PotionWright.Items.PotionDefinition
   displayName: Purification Potion
-  description: 
+  description: "A moss and berry infusion that counters toxicity."
   icon: {fileID: 21300000, guid: 49f9be8fe6085d95c08b11f15a2acf44, type: 3}
   basePrice: 0
   isStackable: 1
