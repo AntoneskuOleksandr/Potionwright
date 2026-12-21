@@ -8,7 +8,7 @@ namespace PotionWright.Orders
     public class OrderDefinition : Definition
     {
         [SerializeField] private PotionDefinition requiredPotion;
-        [SerializeField] private int reward;
+        [SerializeField, Min(0)] private int reward;
 
         public PotionDefinition RequiredPotion => requiredPotion;
         public int Reward => reward;

@@ -2,7 +2,6 @@ using PotionWright.Economy;
 using PotionWright.Items;
 using System;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 
 namespace PotionWright.Orders
 {
@@ -32,10 +31,15 @@ namespace PotionWright.Orders
 
             int index = UnityEngine.Random.Range(0, _orderCatalog.Orders.Count);
 
-            if (_orderCatalog.Orders[index] == null)
+            OrderDefinition newOrder = _orderCatalog.Orders[index];
+
+            if (newOrder == null)
                 throw new InvalidOperationException("Order definition is missing.");
 
-            CurrentOrder = _orderCatalog.Orders[index];
+            if(newOrder.RequiredPotion == null)
+                throw new InvalidOperationException("Order RequiredPotion definition is missing.");
+
+            CurrentOrder = newOrder;
             OnOrderChanged?.Invoke(CurrentOrder);
         }
 
@@ -46,6 +50,9 @@ namespace PotionWright.Orders
 
         public bool TryCompleteOrder(ItemInstance item)
         {
+            if (CurrentOrder == null || item == null)
+                return false;
+
             if (item.Definition != CurrentOrder.RequiredPotion)
                 return false;
 
@@ -54,14 +61,13 @@ namespace PotionWright.Orders
                 { item, 1 }
             };
 
-            if (_inventory.TryRemoveItems(requiredPotion))
-            {
-                _wallet.Add(CurrentOrder.Reward);
-                GenerateOrder();
-                return true;
-            }
+            if (!_inventory.TryRemoveItems(requiredPotion))
+                return false;
 
-            return false;
+            _wallet.Add(CurrentOrder.Reward);
+            GenerateOrder();
+
+            return true;
         }
     }
 }
