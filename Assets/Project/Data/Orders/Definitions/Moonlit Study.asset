@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Moonlit Study
   m_EditorClassIdentifier: PotionWright.Runtime::PotionWright.Orders.OrderDefinition
   displayName: Moonlit Study
-  description: "I need a dreamveil elixir for my evening studies."
-  icon: {fileID: 21300000, guid: cfd7d40c0c9942d88f2d0289d50727de, type: 3}
+  description: "I need a dreamveil elixir for tonight's star charts."
+  icon: {fileID: 21300000, guid: c8ec49129c0d42dbbaeae2a2e60f9288, type: 3}
   requiredPotion: {fileID: 11400000, guid: c43096aa38804608ba22a1dd4b9abbb3, type: 2}
   reward: 65
-  customerName: Rowan
+  customerName: Selene

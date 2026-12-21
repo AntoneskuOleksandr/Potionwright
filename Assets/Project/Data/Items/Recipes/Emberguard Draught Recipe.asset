@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aec6a64cbc4df104aac5f1eef6cf2511, type: 3}
+  m_Name: Emberguard Draught Recipe
+  m_EditorClassIdentifier: PotionWright.Runtime::PotionWright.Items.RecipeDefinition
+  displayName: Emberguard Draught Recipe
+  description: "Brew Emberguard Draught."
+  icon: {fileID: 0}
+  recipeIngredients:
+  - ingredient: {fileID: 11400000, guid: 37ae41e9889444c88144a202c1eea1ae, type: 2}
+    quantity: 1
+  - ingredient: {fileID: 11400000, guid: 06a6aacfa0554ed3a31fec48ac5442fd, type: 2}
+    quantity: 1
+  - ingredient: {fileID: 11400000, guid: 6182b684463d0154bb115ffca6d92ea0, type: 2}
+    quantity: 1
+  potionDefinition: {fileID: 11400000, guid: 363497b515de471481d244bd9aa66e1b, type: 2}
