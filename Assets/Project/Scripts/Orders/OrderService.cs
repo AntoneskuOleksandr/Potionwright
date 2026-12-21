@@ -1,6 +1,8 @@
 using PotionWright.Economy;
 using PotionWright.Items;
 using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
 
 namespace PotionWright.Orders
 {
@@ -15,6 +17,9 @@ namespace PotionWright.Orders
 
         public OrderService(Wallet wallet, Inventory inventory, OrderCatalog orderCatalog)
         {
+            if (orderCatalog == null)
+                throw new ArgumentNullException(nameof(orderCatalog));
+
             _wallet = wallet;
             _inventory = inventory;
             _orderCatalog = orderCatalog;
@@ -22,13 +27,13 @@ namespace PotionWright.Orders
 
         public void GenerateOrder()
         {
-            if (_orderCatalog == null || _orderCatalog.Orders.Count == 0)
-                throw new NullReferenceException();
+            if (_orderCatalog.Orders.Count == 0)
+                throw new InvalidOperationException("Order catalog is empty.");
 
             int index = UnityEngine.Random.Range(0, _orderCatalog.Orders.Count);
 
             if (_orderCatalog.Orders[index] == null)
-                throw new NullReferenceException();
+                throw new InvalidOperationException("Order definition is missing.");
 
             CurrentOrder = _orderCatalog.Orders[index];
             OnOrderChanged?.Invoke(CurrentOrder);
@@ -36,12 +41,27 @@ namespace PotionWright.Orders
 
         public void SkipOrder()
         {
-            // GenerateOrder() + no reward
+            GenerateOrder();
         }
 
-        public void TryCompleteOrder(ItemInstance item)
+        public bool TryCompleteOrder(ItemInstance item)
         {
+            if (item.Definition != CurrentOrder.RequiredPotion)
+                return false;
 
+            Dictionary<ItemInstance, int> requiredPotion = new()
+            {
+                { item, 1 }
+            };
+
+            if (_inventory.TryRemoveItems(requiredPotion))
+            {
+                _wallet.Add(CurrentOrder.Reward);
+                GenerateOrder();
+                return true;
+            }
+
+            return false;
         }
     }
 }
