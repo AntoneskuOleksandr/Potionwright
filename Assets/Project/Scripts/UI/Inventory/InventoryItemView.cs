@@ -13,8 +13,10 @@ namespace PotionWright.UI
         [SerializeField] private ItemIconView itemIconView;
         [SerializeField] private TMP_Text itemAttributesText;
         [SerializeField] private Button addIngredientButton;
+        [SerializeField] private Button deliverItemButton;
 
         public event Action<ItemInstance> OnIngredientAddRequested;
+        public event Action<ItemInstance> OnItemDeliveryRequested;
 
         private ItemInstance _item;
 
@@ -30,8 +32,11 @@ namespace PotionWright.UI
                 throw new NullReferenceException("itemAttributesText is not assigned in the inspector.");
             if (addIngredientButton == null)
                 throw new NullReferenceException("addIngredientButton is not assigned in the inspector.");
+            if (deliverItemButton == null)
+                throw new NullReferenceException("deliverItemButton is not assigned in the inspector.");
 
             addIngredientButton.onClick.AddListener(HandleIngredientAddRequested);
+            deliverItemButton.onClick.AddListener(HandleItemDeliveryRequested);
         }
 
         public void Bind(InventoryItemViewData data)
@@ -40,7 +45,7 @@ namespace PotionWright.UI
 
             BindText(data);
             itemIconView.Bind(data.Icon, data.Name);
-            UpdateAddButton(data.Quantity);
+            UpdateButtons(data.Quantity);
         }
 
         private void BindText(InventoryItemViewData data)
@@ -50,12 +55,17 @@ namespace PotionWright.UI
             itemAttributesText.text = $"Attributes: {data.Attributes}";
         }
 
-        private void UpdateAddButton(int quantity)
+        private void UpdateButtons(int quantity)
         {
             bool isIngredient = _item?.Definition is IngredientDefinition;
 
             addIngredientButton.gameObject.SetActive(isIngredient);
             addIngredientButton.interactable = isIngredient && quantity > 0;
+
+            bool isPotion = _item?.Definition is PotionDefinition;
+
+            deliverItemButton.gameObject.SetActive(isPotion);
+            deliverItemButton.interactable = isPotion && quantity > 0;
         }
 
         private void HandleIngredientAddRequested()
@@ -63,9 +73,15 @@ namespace PotionWright.UI
             OnIngredientAddRequested?.Invoke(_item);
         }
 
+        private void HandleItemDeliveryRequested()
+        {
+            OnItemDeliveryRequested?.Invoke(_item);
+        }
+
         private void OnDestroy()
         {
             addIngredientButton.onClick.RemoveListener(HandleIngredientAddRequested);
+            deliverItemButton.onClick.RemoveListener(HandleItemDeliveryRequested);
         }
     }
 }
