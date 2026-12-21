@@ -50,8 +50,6 @@ namespace PotionWright.UI
         private void OnSkipRequested()
         {
             _orderService.SkipOrder();
-
-            _orderView.ShowDeliveryResult(false);
         }
 
         public void Dispose()
