@@ -1,16 +1,39 @@
+using PotionWright.Economy;
+using PotionWright.Items;
+using System;
 using UnityEngine;
 
-public class OrderService : MonoBehaviour
+namespace PotionWright.Orders
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public class OrderService
     {
-        
-    }
+        public OrderDefinition CurrentOrder { get; private set; }
+        public event Action<OrderDefinition> OnOrderChanged;
 
-    // Update is called once per frame
-    void Update()
-    {
-        
+        private readonly Wallet _wallet;
+        private readonly Inventory _inventory;
+        private readonly OrderCatalog _orderCatalog;
+
+        public OrderService(Wallet wallet, Inventory inventory, OrderCatalog orderCatalog)
+        {
+            _wallet = wallet;
+            _inventory = inventory;
+            _orderCatalog = orderCatalog;
+        }
+
+        public void GenerateOrder()
+        {
+            // random order
+        }
+
+        public void SkipOrder()
+        {
+            // GenerateOrder() + no reward
+        }
+
+        public void TryCompleteOrder(ItemInstance item)
+        {
+
+        }
     }
 }
