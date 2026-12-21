@@ -7,6 +7,7 @@ namespace PotionWright.UI
     public interface IInventoryView
     {
         event Action<ItemInstance> OnIngredientAddRequested;
+        event Action<ItemInstance> OnItemDeliveryRequested;
 
         void ShowItems(IReadOnlyList<InventoryItemViewData> items);
     }

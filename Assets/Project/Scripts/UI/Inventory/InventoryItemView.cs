@@ -45,7 +45,7 @@ namespace PotionWright.UI
 
             BindText(data);
             itemIconView.Bind(data.Icon, data.Name);
-            UpdateAddButton(data.Quantity);
+            UpdateButtons(data.Quantity);
         }
 
         private void BindText(InventoryItemViewData data)
@@ -55,12 +55,17 @@ namespace PotionWright.UI
             itemAttributesText.text = $"Attributes: {data.Attributes}";
         }
 
-        private void UpdateAddButton(int quantity)
+        private void UpdateButtons(int quantity)
         {
             bool isIngredient = _item?.Definition is IngredientDefinition;
 
             addIngredientButton.gameObject.SetActive(isIngredient);
             addIngredientButton.interactable = isIngredient && quantity > 0;
+
+            bool isPotion = _item?.Definition is PotionDefinition;
+
+            deliverItemButton.gameObject.SetActive(isPotion);
+            deliverItemButton.interactable = isPotion && quantity > 0;
         }
 
         private void HandleIngredientAddRequested()

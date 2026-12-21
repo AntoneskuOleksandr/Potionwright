@@ -81,7 +81,7 @@ namespace PotionWright.Bootstrap
 
             if (orderView == null)
             {
-                throw new InvalidOperationException("Brewing view reference is not set in the inspector.");
+                throw new InvalidOperationException("Order view reference is not set in the inspector.");
             }
 
             _orderService = new OrderService(_wallet, _inventory, orderCatalog);
@@ -94,6 +94,7 @@ namespace PotionWright.Bootstrap
             _shopPresenter.Initialize();
             _inventoryPresenter.Initialize();
             _brewingPresenter.Initialize();
+            _orderPresenter.Initialize();
 
             inventoryView.OnIngredientAddRequested += _brewingPresenter.AddIngredient;
             inventoryView.OnItemDeliveryRequested += _orderPresenter.DeliverPotion;
