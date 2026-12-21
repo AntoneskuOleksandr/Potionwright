@@ -1,3 +1,4 @@
+using PotionWright.Items;
 using PotionWright.Orders;
 using System;
 
@@ -6,25 +7,31 @@ namespace PotionWright.UI
     public class OrderPresenter : IDisposable
     {
         private readonly OrderService _orderService;
-        private readonly OrderCatalog _orderCatalog;
         private readonly IOrderView _orderView;
 
-        public OrderPresenter(OrderService orderService, OrderCatalog itemCatalog, IOrderView view)
+        public OrderPresenter(OrderService orderService, IOrderView view)
         {
             _orderService = orderService;
-            _orderCatalog = itemCatalog;
             _orderView = view;
         }
 
         public void Initialize()
         {
             _orderView.OnSkipRequested += OnSkipRequested;
-            RenderOrder();
+            _orderService.OnOrderChanged += RenderOrder;
+
+            _orderService.GenerateOrder();
         }
 
-        private void RenderOrder()
+        public void DeliverPotion(ItemInstance item)
         {
-            OrderViewData orderViewData = MapToViewData(_orderService.CurrentOrder);
+            bool result = _orderService.TryCompleteOrder(item);
+            _orderView.ShowDeliveryResult(result);
+        }
+
+        private void RenderOrder(OrderDefinition order)
+        {
+            OrderViewData orderViewData = MapToViewData(order);
 
             _orderView.ShowOrder(orderViewData);
         }
@@ -50,6 +57,7 @@ namespace PotionWright.UI
         public void Dispose()
         {
             _orderView.OnSkipRequested -= OnSkipRequested;
+            _orderService.OnOrderChanged -= RenderOrder;
         }
     }
 }
