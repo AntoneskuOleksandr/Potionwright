@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Vitality Elixir
   m_EditorClassIdentifier: PotionWright.Runtime::PotionWright.Items.PotionDefinition
   displayName: Vitality Elixir
-  description: 
+  description: "A rich blend of restorative herbs for long journeys."
   icon: {fileID: 21300000, guid: bdde828df837459545eeedfedc3e4143, type: 3}
   basePrice: 0
   isStackable: 1

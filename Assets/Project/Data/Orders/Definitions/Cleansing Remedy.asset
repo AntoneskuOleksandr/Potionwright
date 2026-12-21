@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: Cleansing Remedy
   m_EditorClassIdentifier: PotionWright.Runtime::PotionWright.Orders.OrderDefinition
   displayName: Cleansing Remedy
-  description: 
-  icon: {fileID: 0}
+  description: "The old shrine needs a purifying brew. Can you make one?"
+  icon: {fileID: 21300000, guid: cfd7d40c0c9942d88f2d0289d50727de, type: 3}
   requiredPotion: {fileID: 11400000, guid: 99aafd1ee89dbfd498297472d3f6256d, type: 2}
   reward: 55
+  customerName: Rowan

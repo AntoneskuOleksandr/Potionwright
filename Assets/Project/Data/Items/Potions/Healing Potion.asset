@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 448d0db06c4825349ba4e7b1424fd08d, type: 3}
   m_Name: Healing Potion
   m_EditorClassIdentifier: PotionWright.Runtime::PotionWright.Items.PotionDefinition
-  displayName: Healing Posion
-  description: 
+  displayName: Healing Potion
+  description: "A strong restorative brew for weary adventurers."
   icon: {fileID: 21300000, guid: e05629f1418b38f2aa2f02bf3e7b6d8e, type: 3}
   basePrice: 0
   isStackable: 1

@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: A Hunter's Request
   m_EditorClassIdentifier: PotionWright.Runtime::PotionWright.Orders.OrderDefinition
   displayName: A Hunter's Request
-  description: 
-  icon: {fileID: 0}
+  description: "Could you brew a poison potion for my next hunt?"
+  icon: {fileID: 21300000, guid: 67f774cabb2a4748b4522378f251d59e, type: 3}
   requiredPotion: {fileID: 11400000, guid: eeea63b06931b23498b09d03ee6af199, type: 2}
   reward: 40
+  customerName: Lyra

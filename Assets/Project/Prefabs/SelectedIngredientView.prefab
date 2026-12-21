@@ -41,7 +41,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 590, y: 68}
+  m_SizeDelta: {x: 588, y: 72}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &1900000087
 CanvasRenderer:
@@ -64,7 +64,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.16078432, g: 0.20784314, b: 0.17254902, a: 1}
+  m_Color: {r: 0.135, g: 0.218, b: 0.213, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -94,10 +94,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.LayoutElement
   m_IgnoreLayout: 0
-  m_MinWidth: 590
-  m_MinHeight: 68
-  m_PreferredWidth: 590
-  m_PreferredHeight: 68
+  m_MinWidth: 588
+  m_MinHeight: 72
+  m_PreferredWidth: 588
+  m_PreferredHeight: 72
   m_FlexibleWidth: 0
   m_FlexibleHeight: 0
   m_LayoutPriority: 1
@@ -285,8 +285,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4291946737
-  m_fontColor: {r: 0.94509804, g: 0.9098039, b: 0.81960785, a: 1}
+    rgba: 4292472565
+  m_fontColor: {r: 0.96, g: 0.935, b: 0.85, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -383,7 +383,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 76, y: -12}
-  m_SizeDelta: {x: 306, y: 44}
+  m_SizeDelta: {x: 302, y: 44}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &1900000099
 CanvasRenderer:
@@ -422,8 +422,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4291946737
-  m_fontColor: {r: 0.94509804, g: 0.9098039, b: 0.81960785, a: 1}
+    rgba: 4292472565
+  m_fontColor: {r: 0.96, g: 0.935, b: 0.85, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -520,8 +520,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 390, y: -12}
-  m_SizeDelta: {x: 62, y: 44}
+  m_AnchoredPosition: {x: 386, y: -12}
+  m_SizeDelta: {x: 64, y: 44}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &1900000103
 CanvasRenderer:
@@ -544,7 +544,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.22352941, g: 0.29411766, b: 0.22745098, a: 1}
+  m_Color: {r: 0.065, g: 0.117, b: 0.12, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -635,8 +635,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4291946737
-  m_fontColor: {r: 0.94509804, g: 0.9098039, b: 0.81960785, a: 1}
+    rgba: 4285444308
+  m_fontColor: {r: 0.83, g: 0.69, b: 0.43, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -734,8 +734,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 466, y: -12}
-  m_SizeDelta: {x: 112, y: 44}
+  m_AnchoredPosition: {x: 462, y: -12}
+  m_SizeDelta: {x: 114, y: 48}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &1900000111
 CanvasRenderer:
@@ -796,11 +796,11 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 0.32156864, g: 0.4627451, b: 0.27450982, a: 1}
-    m_HighlightedColor: {r: 0.3882353, g: 0.5372549, b: 0.34117648, a: 1}
-    m_PressedColor: {r: 0.2509804, g: 0.35686275, b: 0.21568628, a: 1}
-    m_SelectedColor: {r: 0.3882353, g: 0.5372549, b: 0.34117648, a: 1}
-    m_DisabledColor: {r: 0.28235295, g: 0.3019608, b: 0.2784314, a: 1}
+    m_NormalColor: {r: 0.22, g: 0.31, b: 0.31, a: 1}
+    m_HighlightedColor: {r: 0.3, g: 0.4, b: 0.39, a: 1}
+    m_PressedColor: {r: 0.16, g: 0.24, b: 0.24, a: 1}
+    m_SelectedColor: {r: 0.3, g: 0.4, b: 0.39, a: 1}
+    m_DisabledColor: {r: 0.17, g: 0.23, b: 0.23, a: 1}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
@@ -893,8 +893,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4291946737
-  m_fontColor: {r: 0.94509804, g: 0.9098039, b: 0.81960785, a: 1}
+    rgba: 4290955696
+  m_fontColor: {r: 0.69, g: 0.79, b: 0.76, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:

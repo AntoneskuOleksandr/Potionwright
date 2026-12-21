@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e1eeee968949ba499c8f0d7ce98e2e8, type: 3}
+  m_Name: Starbloom
+  m_EditorClassIdentifier: PotionWright.Runtime::PotionWright.Items.IngredientDefinition
+  displayName: Starbloom
+  description: "A luminous flower that sharpens focus and restores energy."
+  icon: {fileID: 21300000, guid: 40587c51c184406696533a506bb274f3, type: 3}
+  basePrice: 12
+  isStackable: 1
+  attributes:
+  - attributeDefinition: {fileID: 11400000, guid: f0516c5810914b7894b6d0283cf1d47b, type: 2}
+    value: 40
+  - attributeDefinition: {fileID: 11400000, guid: 3a8de03090d34d04a9ddcd5fa8a4d66e, type: 2}
+    value: 15

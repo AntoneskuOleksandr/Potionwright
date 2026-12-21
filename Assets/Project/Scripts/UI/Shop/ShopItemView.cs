@@ -49,8 +49,8 @@ namespace PotionWright.UI
         {
             itemNameText.text = data.Name;
             itemDescriptionText.text = data.Description;
-            itemPriceText.text = $"Price: {data.Price}";
-            itemAttributesText.text = $"Attributes: {data.Attributes}";
+            itemPriceText.text = $"{data.Price} gold";
+            itemAttributesText.text = data.Attributes;
         }
 
         private void OnBuyButtonClicked()
