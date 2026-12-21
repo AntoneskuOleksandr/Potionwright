@@ -40,10 +40,7 @@ namespace PotionWright.Orders
                     alternatives.Add(order);
             }
 
-            // If all orders request the same potion, keep the catalog playable.
-            var candidates = alternatives.Count > 0
-                ? (IReadOnlyList<OrderDefinition>)alternatives
-                : _orderCatalog.Orders;
+            var candidates = alternatives.Count > 0 ? alternatives : _orderCatalog.Orders;
 
             int index = UnityEngine.Random.Range(0, candidates.Count);
             OrderDefinition newOrder = candidates[index];
