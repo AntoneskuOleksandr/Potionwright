@@ -23,6 +23,7 @@ namespace PotionWright.Bootstrap
         [SerializeField] private ShopView shopView;
         [SerializeField] private BrewingView brewingView;
         [SerializeField] private OrderView orderView;
+        [SerializeField] private RecipeGuideView recipeGuideView;
 
         private Inventory _inventory;
         private InventoryPresenter _inventoryPresenter;
@@ -35,6 +36,7 @@ namespace PotionWright.Bootstrap
         private BrewingPresenter _brewingPresenter;
         private OrderService _orderService;
         private OrderPresenter _orderPresenter;
+        private RecipeGuidePresenter _recipeGuidePresenter;
 
         private void Awake()
         {
@@ -86,6 +88,13 @@ namespace PotionWright.Bootstrap
 
             _orderService = new OrderService(_wallet, _inventory, orderCatalog);
             _orderPresenter = new OrderPresenter(_orderService, orderView);
+
+            if (recipeGuideView == null)
+            {
+                throw new InvalidOperationException("Recipe guide view reference is not set in the inspector.");
+            }
+
+            _recipeGuidePresenter = new RecipeGuidePresenter(recipeCatalog, recipeGuideView);
         }
 
         private void Start()
@@ -95,6 +104,7 @@ namespace PotionWright.Bootstrap
             _inventoryPresenter.Initialize();
             _brewingPresenter.Initialize();
             _orderPresenter.Initialize();
+            _recipeGuidePresenter.Initialize();
 
             inventoryView.OnIngredientAddRequested += _brewingPresenter.AddIngredient;
             inventoryView.OnItemDeliveryRequested += _orderPresenter.DeliverPotion;
@@ -105,6 +115,7 @@ namespace PotionWright.Bootstrap
             _walletPresenter?.Dispose();
             _inventoryPresenter?.Dispose();
             _shopPresenter?.Dispose();
+            _recipeGuidePresenter?.Dispose();
 
             if (_brewingPresenter != null)
             {
